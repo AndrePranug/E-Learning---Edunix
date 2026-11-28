@@ -55,7 +55,7 @@
         </div>
 
         {{-- Payout History --}}
-        <div class="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-7">
+        <div x-data="{ detailPayout: null }" class="rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-7">
             <h2 class="text-lg font-bold text-ink">Riwayat Payout (Demo)</h2>
             <div class="mt-4 divide-y divide-border">
                 @foreach ($payouts as $payout)
@@ -67,10 +67,24 @@
                         </div>
                         <div class="sm:text-right">
                             <p class="text-base font-extrabold text-ink">Rp {{ number_format($payout['amount'], 0, ',', '.') }}</p>
-                            <x-ui.badge :tone="$payout['tone']" class="mt-1">{{ $payout['status'] }}</x-ui.badge>
+                            <div class="mt-1 flex items-center gap-2 sm:justify-end">
+                                <x-ui.badge :tone="$payout['tone']">{{ $payout['status'] }}</x-ui.badge>
+                                <button type="button" @click="detailPayout = @js($payout)" class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer">Detail</button>
+                            </div>
                         </div>
                     </div>
                 @endforeach
+            </div>
+
+            <div x-show="detailPayout !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">
+                <div @click.outside="detailPayout = null" class="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-3">
+                    <h3 class="text-lg font-bold text-ink" x-text="detailPayout?.reference"></h3>
+                    <p class="text-sm text-slate-600" x-text="(detailPayout?.destination ?? '') + ' • ' + (detailPayout?.date ?? '')"></p>
+                    <p class="text-base font-extrabold text-ink" x-text="'Rp ' + Number(detailPayout?.amount || 0).toLocaleString('id-ID')"></p>
+                    <div class="flex justify-end pt-2">
+                        <x-ui.button type="button" @click="detailPayout = null" variant="outline" size="sm">Tutup</x-ui.button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

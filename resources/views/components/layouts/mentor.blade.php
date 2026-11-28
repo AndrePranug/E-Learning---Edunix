@@ -8,6 +8,7 @@
         ['label' => 'Ringkasan', 'icon' => 'layout-dashboard', 'href' => route('mentor.overview'), 'active' => request()->routeIs('mentor.overview')],
         ['label' => 'Kelas Saya', 'icon' => 'book-open', 'href' => route('mentor.courses'), 'active' => request()->routeIs('mentor.courses')],
         ['label' => 'Buat Kelas', 'icon' => 'layers', 'href' => route('mentor.course-builder'), 'active' => request()->routeIs('mentor.course-builder')],
+        ['label' => 'Quiz Builder', 'icon' => 'help-circle', 'href' => route('mentor.quizzes'), 'active' => request()->routeIs('mentor.quizzes')],
         ['label' => 'Produk Digital', 'icon' => 'folder-archive', 'href' => route('mentor.products'), 'active' => request()->routeIs('mentor.products')],
         ['label' => 'Peserta', 'icon' => 'users', 'href' => route('mentor.learners'), 'active' => request()->routeIs('mentor.learners')],
         ['label' => 'Pendapatan', 'icon' => 'wallet', 'href' => route('mentor.earnings'), 'active' => request()->routeIs('mentor.earnings')],

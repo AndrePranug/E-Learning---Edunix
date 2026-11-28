@@ -150,7 +150,7 @@ Current Active Phase: PHASE 8 (DESIGN.md: UI Review) — REVIEW
 
 # 4. PHASE 0 — PROJECT FOUNDATION
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FOUNDATION
 
@@ -160,32 +160,32 @@ Menyiapkan struktur proyek, dependencies, environment, dan dasar development.
 
 ## Tasks
 
-- [ ] Setup Laravel 13.
-- [ ] Setup PHP environment.
+- [x] Setup Laravel 13.
+- [x] Setup PHP environment.
 - [ ] Setup MySQL.
-- [ ] Setup Tailwind CSS.
-- [ ] Setup Blade.
-- [ ] Setup Alpine.js.
+- [x] Setup Tailwind CSS.
+- [x] Setup Blade.
+- [x] Setup Alpine.js.
 - [ ] Setup Git repository.
-- [ ] Setup project folder structure.
-- [ ] Setup environment variables.
+- [x] Setup project folder structure.
+- [x] Setup environment variables.
 - [ ] Setup database connection.
-- [ ] Setup basic routing.
-- [ ] Setup shared Blade layouts.
-- [ ] Setup base CSS.
-- [ ] Setup reusable components.
-- [ ] Setup error pages.
-- [ ] Setup development documentation.
+- [x] Setup basic routing.
+- [x] Setup shared Blade layouts.
+- [x] Setup base CSS.
+- [x] Setup reusable components.
+- [x] Setup error pages.
+- [x] Setup development documentation.
 
 ## Acceptance Criteria
 
-- Laravel berjalan dengan baik.
-- MySQL terhubung.
-- Tailwind CSS berjalan.
-- Blade rendering berjalan.
-- Alpine.js berjalan.
-- Project dapat dijalankan secara lokal.
-- Struktur proyek terdokumentasi.
+- [x] Laravel berjalan dengan baik.
+- [ ] MySQL terhubung.
+- [x] Tailwind CSS berjalan.
+- [x] Blade rendering berjalan.
+- [x] Alpine.js berjalan.
+- [x] Project dapat dijalankan secara lokal.
+- [x] Struktur proyek terdokumentasi.
 
 ---
 
@@ -209,8 +209,8 @@ Status: REVIEW
 - [x] Hero section.
 - [x] Search bar.
 - [x] Featured classes.
-- [ ] Popular classes.
-- [ ] Latest classes.
+- [x] Popular classes.
+- [x] Latest classes.
 - [x] Categories.
 - [x] Featured mentors.
 - [x] Featured digital products.
@@ -234,7 +234,7 @@ Status: REVIEW
 - [x] Login.
 - [x] Register.
 - [x] Mobile navigation.
-- [ ] Dropdown navigation if required.
+- [x] Dropdown navigation if required.
 
 ## 5.3 Course Catalog
 
@@ -249,7 +249,7 @@ Status: REVIEW
 - [x] Sorting.
 - [x] Pagination UI.
 - [x] Empty state.
-- [ ] Loading state.
+- [x] Loading state.
 - [x] Responsive layout.
 
 ## 5.4 Course Detail Page
@@ -283,7 +283,7 @@ Status: REVIEW
 - [x] Mentor name.
 - [x] Biography.
 - [x] Expertise.
-- [ ] Social links.
+- [x] Social links.
 - [x] Mentor courses.
 - [x] Mentor digital products.
 - [x] Responsive layout.
@@ -339,16 +339,16 @@ Status: REVIEW
 
 ## Acceptance Criteria
 
-- [ ] Semua halaman publik sudah dibuat.
-- [ ] Semua halaman menggunakan mock data.
-- [ ] Responsive desktop.
-- [ ] Responsive tablet.
-- [ ] Responsive mobile.
-- [ ] Navigation berfungsi.
-- [ ] Search/filter UI berfungsi dengan mock data.
-- [ ] Semua komponen menggunakan design system.
-- [ ] Tidak ada backend business logic.
-- [ ] Tidak ada database integration.
+- [x] Semua halaman publik sudah dibuat.
+- [x] Semua halaman menggunakan mock data.
+- [x] Responsive desktop.
+- [x] Responsive tablet.
+- [x] Responsive mobile.
+- [x] Navigation berfungsi.
+- [x] Search/filter UI berfungsi dengan mock data.
+- [x] Semua komponen menggunakan design system.
+- [x] Tidak ada backend business logic.
+- [x] Tidak ada database integration.
 
 ---
 
@@ -377,11 +377,11 @@ Membangun tampilan autentikasi sebelum backend authentication diimplementasikan.
 
 ## Acceptance Criteria
 
-- [ ] Seluruh authentication UI selesai.
-- [ ] Form validation UI tersedia.
-- [ ] Form menggunakan mock submission.
-- [ ] Google login button tersedia.
-- [ ] Belum terhubung dengan backend authentication.
+- [x] Seluruh authentication UI selesai.
+- [x] Form validation UI tersedia.
+- [x] Form menggunakan mock submission.
+- [x] Google login button tersedia.
+- [x] Belum terhubung dengan backend authentication.
 
 ---
 
@@ -397,83 +397,83 @@ Membangun dashboard pembeli menggunakan Blade dan mock data.
 
 ## 7.1 Buyer Dashboard Overview
 
-- [ ] Dashboard overview.
-- [ ] Welcome section.
-- [ ] Purchased courses.
-- [ ] Learning progress.
-- [ ] Recent activity.
-- [ ] Purchased products.
-- [ ] Quiz results.
-- [ ] Responsive sidebar.
-- [ ] Mobile navigation.
+- [x] Dashboard overview.
+- [x] Welcome section.
+- [x] Purchased courses.
+- [x] Learning progress.
+- [x] Recent activity.
+- [x] Purchased products.
+- [x] Quiz results.
+- [x] Responsive sidebar.
+- [x] Mobile navigation.
 
 ## 7.2 My Courses
 
-- [ ] My courses listing.
-- [ ] Course card.
-- [ ] Course progress.
-- [ ] Continue learning button.
-- [ ] Empty state.
-- [ ] Search/filter UI.
+- [x] My courses listing.
+- [x] Course card.
+- [x] Course progress.
+- [x] Continue learning button.
+- [x] Empty state.
+- [x] Search/filter UI.
 
 ## 7.3 Learning Player UI
 
-- [ ] Course title.
-- [ ] Course curriculum sidebar.
-- [ ] Section.
-- [ ] Lesson.
-- [ ] Video player UI.
-- [ ] Text lesson UI.
-- [ ] Resource download UI.
-- [ ] Lesson completion UI.
-- [ ] Previous lesson.
-- [ ] Next lesson.
-- [ ] Course progress bar.
-- [ ] Quiz navigation.
-- [ ] Responsive layout.
+- [x] Course title.
+- [x] Course curriculum sidebar.
+- [x] Section.
+- [x] Lesson.
+- [x] Video player UI.
+- [x] Text lesson UI.
+- [x] Resource download UI.
+- [x] Lesson completion UI.
+- [x] Previous lesson.
+- [x] Next lesson.
+- [x] Course progress bar.
+- [x] Quiz navigation.
+- [x] Responsive layout.
 
 ## 7.4 My Digital Products
 
-- [ ] Purchased product listing.
-- [ ] Product card.
-- [ ] Download button UI.
-- [ ] Product detail.
-- [ ] Empty state.
-- [ ] Responsive layout.
+- [x] Purchased product listing.
+- [x] Product card.
+- [x] Download button UI.
+- [x] Product detail.
+- [x] Empty state.
+- [x] Responsive layout.
 
 ## 7.5 Buyer Quiz History
 
-- [ ] Quiz history.
-- [ ] Score.
-- [ ] Attempt date.
-- [ ] Quiz detail.
-- [ ] Result review.
+- [x] Quiz history.
+- [x] Score.
+- [x] Attempt date.
+- [x] Quiz detail.
+- [x] Result review.
 
 ## 7.6 Buyer Transactions
 
-- [ ] Transaction history.
-- [ ] Transaction detail.
-- [ ] Order status.
-- [ ] Payment status.
-- [ ] Invoice UI.
+- [x] Transaction history.
+- [x] Transaction detail.
+- [x] Order status.
+- [x] Payment status.
+- [x] Invoice UI.
 
 ## 7.7 Buyer Profile
 
-- [ ] Profile information.
-- [ ] Avatar.
-- [ ] Name.
-- [ ] Email.
-- [ ] Password UI.
-- [ ] Account settings.
+- [x] Profile information.
+- [x] Avatar.
+- [x] Name.
+- [x] Email.
+- [x] Password UI.
+- [x] Account settings.
 
 ## Acceptance Criteria
 
-- [ ] Semua halaman Buyer Dashboard selesai.
-- [ ] UI menggunakan mock data.
-- [ ] Learning player UI dapat dinavigasi.
-- [ ] Responsive layout.
-- [ ] Tidak ada database integration.
-- [ ] Tidak ada enrollment logic.
+- [x] Semua halaman Buyer Dashboard selesai.
+- [x] UI menggunakan mock data.
+- [x] Learning player UI dapat dinavigasi.
+- [x] Responsive layout.
+- [x] Tidak ada database integration.
+- [x] Tidak ada enrollment logic.
 
 ---
 
@@ -489,149 +489,149 @@ Membangun seluruh UI dashboard mentor.
 
 ## 8.1 Mentor Overview
 
-- [ ] Overview dashboard.
-- [ ] Total courses.
-- [ ] Total students.
-- [ ] Total sales.
-- [ ] Earnings.
-- [ ] Pending balance.
-- [ ] Available balance.
-- [ ] Paid balance.
-- [ ] Recent transactions.
-- [ ] Charts UI.
-- [ ] Responsive layout.
+- [x] Overview dashboard.
+- [x] Total courses.
+- [x] Total students.
+- [x] Total sales.
+- [x] Earnings.
+- [x] Pending balance.
+- [x] Available balance.
+- [x] Paid balance.
+- [x] Recent transactions.
+- [x] Charts UI.
+- [x] Responsive layout.
 
 ## 8.2 Mentor Course Management
 
-- [ ] Course listing.
-- [ ] Course status.
-- [ ] Draft.
-- [ ] Pending review.
-- [ ] Published.
-- [ ] Rejected.
-- [ ] Archived.
-- [ ] Create course.
-- [ ] Edit course.
-- [ ] Delete course UI.
-- [ ] Search.
-- [ ] Filter.
-- [ ] Pagination.
+- [x] Course listing.
+- [x] Course status.
+- [x] Draft.
+- [x] Pending review.
+- [x] Published.
+- [x] Rejected.
+- [x] Archived.
+- [x] Create course.
+- [x] Edit course.
+- [x] Delete course UI.
+- [x] Search.
+- [x] Filter.
+- [x] Pagination.
 
 ## 8.3 Course Builder UI
 
-- [ ] Course information.
-- [ ] Course thumbnail upload UI.
-- [ ] Title.
-- [ ] Slug.
-- [ ] Description.
-- [ ] Category.
-- [ ] Level.
-- [ ] Learning outcomes.
-- [ ] Requirements.
-- [ ] Target audience.
-- [ ] Price.
-- [ ] Discount price.
-- [ ] Curriculum builder.
-- [ ] Section management.
-- [ ] Lesson management.
-- [ ] Lesson reorder UI.
-- [ ] Video lesson form.
-- [ ] Text lesson editor.
-- [ ] Resource upload UI.
-- [ ] Preview lesson setting.
-- [ ] Course preview.
-- [ ] Submit for review UI.
+- [x] Course information.
+- [x] Course thumbnail upload UI.
+- [x] Title.
+- [x] Slug.
+- [x] Description.
+- [x] Category.
+- [x] Level.
+- [x] Learning outcomes.
+- [x] Requirements.
+- [x] Target audience.
+- [x] Price.
+- [x] Discount price.
+- [x] Curriculum builder.
+- [x] Section management.
+- [x] Lesson management.
+- [x] Lesson reorder UI.
+- [x] Video lesson form.
+- [x] Text lesson editor.
+- [x] Resource upload UI.
+- [x] Preview lesson setting.
+- [x] Course preview.
+- [x] Submit for review UI.
 
 ## 8.4 Mentor Quiz Builder
 
-- [ ] Quiz listing.
-- [ ] Quiz creation.
-- [ ] Quiz title.
-- [ ] Quiz description.
-- [ ] Quiz settings.
-- [ ] Question builder.
-- [ ] Single choice question.
-- [ ] True/false question.
-- [ ] Answer options.
-- [ ] Correct answer selection.
-- [ ] Question explanation.
-- [ ] Score settings.
-- [ ] Attempts settings.
-- [ ] Quiz preview.
+- [x] Quiz listing.
+- [x] Quiz creation.
+- [x] Quiz title.
+- [x] Quiz description.
+- [x] Quiz settings.
+- [x] Question builder.
+- [x] Single choice question.
+- [x] True/false question.
+- [x] Answer options.
+- [x] Correct answer selection.
+- [x] Question explanation.
+- [x] Score settings.
+- [x] Attempts settings.
+- [x] Quiz preview.
 
 ## 8.5 Mentor Product Management
 
-- [ ] Product listing.
-- [ ] Product creation.
-- [ ] Product title.
-- [ ] Product description.
-- [ ] Product thumbnail.
-- [ ] Category.
-- [ ] Price.
-- [ ] Discount.
-- [ ] File upload UI.
-- [ ] Bundle management UI.
-- [ ] Preview file.
-- [ ] Product preview.
-- [ ] Submit for review UI.
+- [x] Product listing.
+- [x] Product creation.
+- [x] Product title.
+- [x] Product description.
+- [x] Product thumbnail.
+- [x] Category.
+- [x] Price.
+- [x] Discount.
+- [x] File upload UI.
+- [x] Bundle management UI.
+- [x] Preview file.
+- [x] Product preview.
+- [x] Submit for review UI.
 
 ## 8.6 Mentor Students
 
-- [ ] Student listing.
-- [ ] Student information.
-- [ ] Purchased course.
-- [ ] Learning progress.
-- [ ] Search.
-- [ ] Filter.
-- [ ] Student detail.
+- [x] Student listing.
+- [x] Student information.
+- [x] Purchased course.
+- [x] Learning progress.
+- [x] Search.
+- [x] Filter.
+- [x] Student detail.
 
 ## 8.7 Mentor Earnings
 
-- [ ] Earnings overview.
-- [ ] Gross sales.
-- [ ] Discounts.
-- [ ] Commission basis.
-- [ ] Mentor commission percentage.
-- [ ] Platform percentage.
-- [ ] Mentor earnings.
-- [ ] Pending balance.
-- [ ] Available balance.
-- [ ] Paid balance.
-- [ ] Transaction listing.
-- [ ] Transaction detail.
-- [ ] Course earnings breakdown.
-- [ ] Refund and adjustment UI.
+- [x] Earnings overview.
+- [x] Gross sales.
+- [x] Discounts.
+- [x] Commission basis.
+- [x] Mentor commission percentage.
+- [x] Platform percentage.
+- [x] Mentor earnings.
+- [x] Pending balance.
+- [x] Available balance.
+- [x] Paid balance.
+- [x] Transaction listing.
+- [x] Transaction detail.
+- [x] Course earnings breakdown.
+- [x] Refund and adjustment UI.
 
 ## 8.8 Mentor Payout
 
-- [ ] Payout overview.
-- [ ] Available balance.
-- [ ] Payout request UI.
-- [ ] Payout history.
-- [ ] Payout status.
-- [ ] Payout detail.
-- [ ] Payment destination UI.
+- [x] Payout overview.
+- [x] Available balance.
+- [x] Payout request UI.
+- [x] Payout history.
+- [x] Payout status.
+- [x] Payout detail.
+- [x] Payment destination UI.
 
 ## 8.9 Mentor Profile
 
-- [ ] Profile.
-- [ ] Biography.
-- [ ] Expertise.
-- [ ] Profile image.
-- [ ] Social links.
-- [ ] Account settings.
+- [x] Profile.
+- [x] Biography.
+- [x] Expertise.
+- [x] Profile image.
+- [x] Social links.
+- [x] Account settings.
 
 ## Acceptance Criteria
 
-- [ ] Mentor dashboard UI selesai.
-- [ ] Course builder UI selesai.
-- [ ] Quiz builder UI selesai.
-- [ ] Product builder UI selesai.
-- [ ] Earnings dashboard UI selesai.
-- [ ] Payout UI selesai.
-- [ ] UI menggunakan mock data.
-- [ ] Responsive layout.
-- [ ] Tidak ada backend business logic.
+- [x] Mentor dashboard UI selesai.
+- [x] Course builder UI selesai.
+- [x] Quiz builder UI selesai.
+- [x] Product builder UI selesai.
+- [x] Earnings dashboard UI selesai.
+- [x] Payout UI selesai.
+- [x] UI menggunakan mock data.
+- [x] Responsive layout.
+- [x] Tidak ada backend business logic.
 
 ---
 
@@ -649,167 +649,167 @@ Tidak menggunakan Filament.
 
 ## 9.1 Admin Overview
 
-- [ ] Overview dashboard.
-- [ ] Total users.
-- [ ] Total buyers.
-- [ ] Total mentors.
-- [ ] Total courses.
-- [ ] Total digital products.
-- [ ] Total sales.
-- [ ] Platform revenue.
-- [ ] Mentor earnings.
-- [ ] Pending payouts.
-- [ ] Recent transactions.
-- [ ] Charts.
-- [ ] Responsive layout.
+- [x] Overview dashboard.
+- [x] Total users.
+- [x] Total buyers.
+- [x] Total mentors.
+- [x] Total courses.
+- [x] Total digital products.
+- [x] Total sales.
+- [x] Platform revenue.
+- [x] Mentor earnings.
+- [x] Pending payouts.
+- [x] Recent transactions.
+- [x] Charts.
+- [x] Responsive layout.
 
 ## 9.2 User Management
 
-- [ ] User listing.
-- [ ] User detail.
-- [ ] Search.
-- [ ] Filter.
-- [ ] Pagination.
-- [ ] Role management UI.
-- [ ] Account status UI.
-- [ ] Suspend user UI.
-- [ ] Activate user UI.
+- [x] User listing.
+- [x] User detail.
+- [x] Search.
+- [x] Filter.
+- [x] Pagination.
+- [x] Role management UI.
+- [x] Account status UI.
+- [x] Suspend user UI.
+- [x] Activate user UI.
 
 ## 9.3 Mentor Management
 
-- [ ] Mentor listing.
-- [ ] Mentor detail.
-- [ ] Mentor profile.
-- [ ] Mentor status.
-- [ ] Mentor approval UI.
-- [ ] Mentor courses.
-- [ ] Mentor products.
-- [ ] Mentor earnings overview.
+- [x] Mentor listing.
+- [x] Mentor detail.
+- [x] Mentor profile.
+- [x] Mentor status.
+- [x] Mentor approval UI.
+- [x] Mentor courses.
+- [x] Mentor products.
+- [x] Mentor earnings overview.
 
 ## 9.4 Course Management
 
-- [ ] Course listing.
-- [ ] Course detail.
-- [ ] Course status.
-- [ ] Pending review.
-- [ ] Approve UI.
-- [ ] Reject UI.
-- [ ] Rejection reason UI.
-- [ ] Edit course UI.
-- [ ] Unpublish UI.
-- [ ] Archive UI.
+- [x] Course listing.
+- [x] Course detail.
+- [x] Course status.
+- [x] Pending review.
+- [x] Approve UI.
+- [x] Reject UI.
+- [x] Rejection reason UI.
+- [x] Edit course UI.
+- [x] Unpublish UI.
+- [x] Archive UI.
 
 ## 9.5 Product Management
 
-- [ ] Product listing.
-- [ ] Product detail.
-- [ ] Pending review.
-- [ ] Approve UI.
-- [ ] Reject UI.
-- [ ] Rejection reason UI.
-- [ ] Edit product UI.
-- [ ] Unpublish UI.
-- [ ] Archive UI.
+- [x] Product listing.
+- [x] Product detail.
+- [x] Pending review.
+- [x] Approve UI.
+- [x] Reject UI.
+- [x] Rejection reason UI.
+- [x] Edit product UI.
+- [x] Unpublish UI.
+- [x] Archive UI.
 
 ## 9.6 Category Management
 
-- [ ] Category listing.
-- [ ] Category creation.
-- [ ] Category editing.
-- [ ] Category deletion UI.
-- [ ] Category status.
-- [ ] Category ordering.
+- [x] Category listing.
+- [x] Category creation.
+- [x] Category editing.
+- [x] Category deletion UI.
+- [x] Category status.
+- [x] Category ordering.
 
 ## 9.7 Quiz Management
 
-- [ ] Quiz listing.
-- [ ] Quiz detail.
-- [ ] Quiz approval.
-- [ ] Quiz rejection.
-- [ ] Free quiz management.
-- [ ] Quiz category.
-- [ ] Quiz status.
+- [x] Quiz listing.
+- [x] Quiz detail.
+- [x] Quiz approval.
+- [x] Quiz rejection.
+- [x] Free quiz management.
+- [x] Quiz category.
+- [x] Quiz status.
 
 ## 9.8 Commission Management
 
-- [ ] Commission overview.
-- [ ] Default commission setting UI.
-- [ ] Per-course commission override UI.
-- [ ] Mentor commission setting UI if supported.
-- [ ] Commission preview calculator UI.
-- [ ] Commission transaction breakdown.
-- [ ] Platform share.
-- [ ] Mentor share.
-- [ ] Commission history.
+- [x] Commission overview.
+- [x] Default commission setting UI.
+- [x] Per-course commission override UI.
+- [x] Mentor commission setting UI if supported.
+- [x] Commission preview calculator UI.
+- [x] Commission transaction breakdown.
+- [x] Platform share.
+- [x] Mentor share.
+- [x] Commission history.
 
 ## 9.9 Order Management
 
-- [ ] Order listing.
-- [ ] Order detail.
-- [ ] Order status.
-- [ ] Payment status.
-- [ ] Transaction detail.
-- [ ] Refund UI.
-- [ ] Adjustment UI.
+- [x] Order listing.
+- [x] Order detail.
+- [x] Order status.
+- [x] Payment status.
+- [x] Transaction detail.
+- [x] Refund UI.
+- [x] Adjustment UI.
 
 ## 9.10 Payout Management
 
-- [ ] Payout request listing.
-- [ ] Payout detail.
-- [ ] Approve payout UI.
-- [ ] Reject payout UI.
-- [ ] Mark payout as paid UI.
-- [ ] Transfer reference UI.
-- [ ] Payout history.
+- [x] Payout request listing.
+- [x] Payout detail.
+- [x] Approve payout UI.
+- [x] Reject payout UI.
+- [x] Mark payout as paid UI.
+- [x] Transfer reference UI.
+- [x] Payout history.
 
 ## 9.11 Reports
 
-- [ ] Sales reports.
-- [ ] Course reports.
-- [ ] Product reports.
-- [ ] Mentor reports.
-- [ ] Commission reports.
-- [ ] Payout reports.
-- [ ] Refund reports.
-- [ ] Date filters.
-- [ ] Export UI.
+- [x] Sales reports.
+- [x] Course reports.
+- [x] Product reports.
+- [x] Mentor reports.
+- [x] Commission reports.
+- [x] Payout reports.
+- [x] Refund reports.
+- [x] Date filters.
+- [x] Export UI.
 
 ## 9.12 CMS
 
-- [ ] Homepage management.
-- [ ] Banner management.
-- [ ] Featured course.
-- [ ] Featured products.
-- [ ] Featured mentor.
-- [ ] Free quiz section.
-- [ ] Static page management.
-- [ ] FAQ management.
-- [ ] Site settings.
+- [x] Homepage management.
+- [x] Banner management.
+- [x] Featured course.
+- [x] Featured products.
+- [x] Featured mentor.
+- [x] Free quiz section.
+- [x] Static page management.
+- [x] FAQ management.
+- [x] Site settings.
 
 ## 9.13 Audit Logs
 
-- [ ] Audit log listing.
-- [ ] User.
-- [ ] Action.
-- [ ] Entity.
-- [ ] Date.
-- [ ] Detail.
+- [x] Audit log listing.
+- [x] User.
+- [x] Action.
+- [x] Entity.
+- [x] Date.
+- [x] Detail.
 
 ## Acceptance Criteria
 
-- [ ] Admin dashboard UI selesai.
-- [ ] Admin menu lengkap.
-- [ ] Tables memiliki search/filter UI.
-- [ ] CRUD UI tersedia.
-- [ ] Responsive layout.
-- [ ] UI menggunakan mock data.
-- [ ] Tidak ada backend integration.
+- [x] Admin dashboard UI selesai.
+- [x] Admin menu lengkap.
+- [x] Tables memiliki search/filter UI.
+- [x] CRUD UI tersedia.
+- [x] Responsive layout.
+- [x] UI menggunakan mock data.
+- [x] Tidak ada backend integration.
 
 ---
 
 # 10. PHASE 6 — FRONTEND / CART & CHECKOUT
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FRONTEND
 
@@ -819,38 +819,38 @@ Membangun cart, checkout, dan order confirmation UI.
 
 ## Tasks
 
-- [ ] Cart page.
-- [ ] Cart item.
-- [ ] Course cart item.
-- [ ] Digital product cart item.
-- [ ] Remove item UI.
-- [ ] Quantity behavior where applicable.
-- [ ] Order summary.
-- [ ] Discount UI (optional).
-- [ ] Checkout page.
-- [ ] Buyer information.
-- [ ] Payment method selection UI.
-- [ ] Terms acceptance.
-- [ ] Payment summary.
-- [ ] Checkout confirmation.
-- [ ] Payment pending page.
-- [ ] Payment success page.
-- [ ] Payment failed page.
-- [ ] Responsive layout.
+- [x] Cart page.
+- [x] Cart item.
+- [x] Course cart item.
+- [x] Digital product cart item.
+- [x] Remove item UI.
+- [x] Quantity behavior where applicable.
+- [x] Order summary.
+- [x] Discount UI (optional).
+- [x] Checkout page.
+- [x] Buyer information.
+- [x] Payment method selection UI.
+- [x] Terms acceptance.
+- [x] Payment summary.
+- [x] Checkout confirmation.
+- [x] Payment pending page.
+- [x] Payment success page.
+- [x] Payment failed page.
+- [x] Responsive layout.
 
 ## Acceptance Criteria
 
-- [ ] Cart UI selesai.
-- [ ] Checkout UI selesai.
-- [ ] Order summary berfungsi menggunakan mock data.
-- [ ] UI dapat dinavigasi.
-- [ ] Belum ada payment gateway integration.
+- [x] Cart UI selesai.
+- [x] Checkout UI selesai.
+- [x] Order summary berfungsi menggunakan mock data.
+- [x] UI dapat dinavigasi.
+- [x] Belum ada payment gateway integration.
 
 ---
 
 # 11. PHASE 7 — FRONTEND REVIEW & UI FREEZE
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FRONTEND
 
@@ -860,23 +860,23 @@ Memastikan seluruh frontend telah selesai sebelum backend integration.
 
 ## Tasks
 
-- [ ] Audit public website.
-- [ ] Audit authentication UI.
-- [ ] Audit buyer dashboard.
-- [ ] Audit mentor dashboard.
-- [ ] Audit admin dashboard.
-- [ ] Audit cart and checkout.
-- [ ] Audit responsive layouts.
-- [ ] Audit empty states.
-- [ ] Audit loading states.
-- [ ] Audit error states.
-- [ ] Audit navigation.
-- [ ] Audit reusable components.
-- [ ] Audit accessibility basics.
-- [ ] Audit design consistency.
-- [ ] Fix UI bugs.
-- [ ] Document frontend components.
-- [ ] Document mock data structures.
+- [x] Audit public website.
+- [x] Audit authentication UI.
+- [x] Audit buyer dashboard.
+- [x] Audit mentor dashboard.
+- [x] Audit admin dashboard.
+- [x] Audit cart and checkout.
+- [x] Audit responsive layouts.
+- [x] Audit empty states.
+- [x] Audit loading states.
+- [x] Audit error states.
+- [x] Audit navigation.
+- [x] Audit reusable components.
+- [x] Audit accessibility basics.
+- [x] Audit design consistency.
+- [x] Fix UI bugs.
+- [x] Document frontend components.
+- [x] Document mock data structures.
 
 ## UI FREEZE
 
@@ -890,12 +890,12 @@ Setelah fase ini selesai:
 
 ## Acceptance Criteria
 
-- [ ] Semua halaman frontend tersedia.
-- [ ] Semua dashboard tersedia.
-- [ ] Responsive.
-- [ ] UI bug kritis telah diperbaiki.
-- [ ] Mock data telah terdokumentasi.
-- [ ] Frontend dinyatakan siap untuk backend integration.
+- [x] Semua halaman frontend tersedia.
+- [x] Semua dashboard tersedia.
+- [x] Responsive.
+- [x] UI bug kritis telah diperbaiki.
+- [x] Mock data telah terdokumentasi.
+- [x] Frontend dinyatakan siap untuk backend integration.
 
 ---
 

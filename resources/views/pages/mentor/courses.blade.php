@@ -1,5 +1,5 @@
 <x-layouts.mentor title="Kelola Kelas — Dashboard Mentor Learnix" heading="Kelola Kelas">
-    <div x-data="{ query: '', statusFilter: 'all' }" class="space-y-6">
+    <div x-data="{ query: '', statusFilter: 'all', deleteTarget: null, deleteNotice: '' }" class="space-y-6">
         <div class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex flex-1 flex-wrap items-center gap-3">
                 <div class="w-full sm:w-64">
@@ -14,7 +14,7 @@
                 </div>
 
                 <div class="flex flex-wrap gap-1.5">
-                    @foreach (['all' => 'Semua', 'Published' => 'Published', 'Pending Review' => 'Pending Review', 'Draft' => 'Draft'] as $key => $label)
+                    @foreach (['all' => 'Semua', 'Published' => 'Published', 'Pending Review' => 'Pending Review', 'Draft' => 'Draft', 'Rejected' => 'Rejected', 'Archived' => 'Archived'] as $key => $label)
                         <button
                             type="button"
                             @click="statusFilter = '{{ $key }}'"
@@ -53,9 +53,37 @@
                         <x-ui.button :href="route('mentor.course-builder', $course['slug'])" variant="outline" size="sm">
                             Buka Course Builder
                         </x-ui.button>
+                        <button
+                            type="button"
+                            @click="deleteTarget = @js($course['title'])"
+                            class="rounded-lg border border-red-200 px-3 py-1.5 text-xs font-semibold text-error hover:bg-red-50 cursor-pointer"
+                        >
+                            Hapus
+                        </button>
                     </div>
                 </article>
             @endforeach
+        </div>
+
+        <div x-show="deleteNotice !== ''" x-cloak>
+            <x-ui.alert tone="info" title="Simulasi Hapus Kelas (UI-First)">
+                <span x-text="deleteNotice"></span>
+            </x-ui.alert>
+        </div>
+
+        <x-pagination :currentPage="1" :totalPages="1" :baseUrl="route('mentor.courses')" />
+
+        <div x-show="deleteTarget !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">
+            <div @click.outside="deleteTarget = null" class="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-4">
+                <h3 class="text-lg font-bold text-ink">Konfirmasi Hapus Kelas</h3>
+                <p class="text-sm text-slate-600">
+                    Anda yakin ingin menghapus <strong class="text-ink" x-text="deleteTarget"></strong>? Penghapusan permanen hanya dijalankan di backend.
+                </p>
+                <div class="flex justify-end gap-2">
+                    <x-ui.button type="button" @click="deleteTarget = null" variant="outline" size="sm">Batal</x-ui.button>
+                    <x-ui.button type="button" @click="deleteNotice = 'Konfirmasi hapus UI untuk ' + deleteTarget + ' dicatat.'; deleteTarget = null" variant="primary" size="sm">Hapus (UI Demo)</x-ui.button>
+                </div>
+            </div>
         </div>
     </div>
 </x-layouts.mentor>

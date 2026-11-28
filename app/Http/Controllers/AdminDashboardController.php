@@ -69,4 +69,13 @@ class AdminDashboardController extends Controller
             'logs' => DemoAdminData::auditLogs(),
         ]);
     }
+
+    public function reports(): View
+    {
+        return view('pages.admin.reports', [
+            'metrics' => DemoAdminData::metrics(),
+            'orders' => DemoAdminData::orders(),
+            'payouts' => DemoAdminData::payoutRequests(),
+        ]);
+    }
 }

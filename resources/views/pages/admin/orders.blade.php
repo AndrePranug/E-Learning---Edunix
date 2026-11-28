@@ -1,5 +1,5 @@
 <x-layouts.admin title="Order & Refund — Admin Learnix" heading="Manajemen Order &amp; Refund">
-    <div x-data="{ query: '', refundOrder: null, refundNotice: '' }" class="space-y-6">
+    <div x-data="{ query: '', detailOrder: null, refundOrder: null, refundNotice: '' }" class="space-y-6">
         <div class="rounded-2xl border border-border bg-surface p-5">
             <label for="admin-order-search" class="sr-only">Cari order</label>
             <input
@@ -40,17 +40,22 @@
                             <td class="px-6 py-4 text-slate-600">{{ $order['item'] }}</td>
                             <td class="px-6 py-4 font-bold text-ink">Rp {{ number_format($order['amount'], 0, ',', '.') }}</td>
                             <td class="px-6 py-4"><x-ui.badge :tone="$order['tone']">{{ $order['status'] }}</x-ui.badge></td>
-                            <td class="px-6 py-4 text-right">
+                            <td class="px-6 py-4 text-right space-x-3">
+                                <button
+                                    type="button"
+                                    @click="detailOrder = @js($order)"
+                                    class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer"
+                                >
+                                    Detail
+                                </button>
                                 @if ($order['status'] === 'Lunas')
                                     <button
                                         type="button"
                                         @click="refundOrder = @js($order)"
                                         class="text-xs font-semibold text-error hover:underline cursor-pointer"
                                     >
-                                        Ajukan Refund
+                                        Refund / Penyesuaian
                                     </button>
-                                @else
-                                    <span class="text-xs text-slate-600">—</span>
                                 @endif
                             </td>
                         </tr>
@@ -70,6 +75,18 @@
                     <p class="mt-1 text-xs text-slate-600">{{ $order['buyer'] }} &bull; Rp {{ number_format($order['amount'], 0, ',', '.') }}</p>
                 </article>
             @endforeach
+        </div>
+
+        <div x-show="detailOrder !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">
+            <div @click.outside="detailOrder = null" class="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-3">
+                <h3 class="text-lg font-bold text-ink" x-text="detailOrder?.order_number"></h3>
+                <p class="text-sm font-semibold text-ink" x-text="detailOrder?.item"></p>
+                <p class="text-xs text-slate-600" x-text="'Pembeli: ' + (detailOrder?.buyer ?? '') + ' • ' + (detailOrder?.date ?? '')"></p>
+                <p class="text-base font-extrabold text-teal-700" x-text="'Rp ' + Number(detailOrder?.amount || 0).toLocaleString('id-ID')"></p>
+                <div class="flex justify-end pt-2">
+                    <x-ui.button type="button" @click="detailOrder = null" variant="outline" size="sm">Tutup</x-ui.button>
+                </div>
+            </div>
         </div>
 
         <div x-show="refundOrder !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">

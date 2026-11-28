@@ -99,6 +99,28 @@
 
                         <p class="mt-4 text-sm leading-relaxed text-slate-600" x-text="lessons[activeIndex].summary"></p>
 
+                        {{-- Resource Download & Quiz Navigation --}}
+                        <div class="mt-6 grid gap-3 rounded-xl border border-border bg-warm p-4 sm:grid-cols-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="min-w-0">
+                                    <p class="text-xs font-semibold text-ink">Lampiran Materi (Demo)</p>
+                                    <p class="truncate text-[11px] text-slate-600">Ringkasan-Pelajaran.pdf (1.2 MB)</p>
+                                </div>
+                                <a href="#lampiran-demo" @click.prevent="$dispatch('resource-notice')" class="shrink-0 rounded-lg border border-border bg-surface px-2.5 py-1.5 text-xs font-semibold text-teal-700 hover:bg-warm-alt">
+                                    Unduh
+                                </a>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 sm:border-l sm:border-border sm:pl-4">
+                                <div>
+                                    <p class="text-xs font-semibold text-ink">Kuis Bagian Ini</p>
+                                    <p class="text-[11px] text-slate-600">Evaluasi pemahaman modul</p>
+                                </div>
+                                <a href="{{ route('quizzes.show', 'dasar-arsitektur-web-modern') }}" class="shrink-0 rounded-lg bg-navy-900 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-navy-800">
+                                    Buka Kuis
+                                </a>
+                            </div>
+                        </div>
+
                         <div class="mt-8 flex items-center justify-between border-t border-border pt-5">
                             <x-ui.button
                                 type="button"

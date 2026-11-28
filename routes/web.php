@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthUiController;
 use App\Http\Controllers\BuyerDashboardController;
+use App\Http\Controllers\CartCheckoutController;
 use App\Http\Controllers\MentorDashboardController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
@@ -41,6 +42,17 @@ Route::get('/kebijakan-privasi', [PublicController::class, 'privacy'])->name('pr
 
 /*
 |--------------------------------------------------------------------------
+| Cart & Checkout UI (PROGRESS.md Phase 6 Frontend — UI-first)
+|--------------------------------------------------------------------------
+*/
+Route::get('/keranjang', [CartCheckoutController::class, 'cart'])->name('cart.index');
+Route::get('/checkout', [CartCheckoutController::class, 'checkout'])->name('checkout.index');
+Route::get('/checkout/menunggu', [CartCheckoutController::class, 'pending'])->name('checkout.pending');
+Route::get('/checkout/berhasil', [CartCheckoutController::class, 'success'])->name('checkout.success');
+Route::get('/checkout/gagal', [CartCheckoutController::class, 'failed'])->name('checkout.failed');
+
+/*
+|--------------------------------------------------------------------------
 | Phase 4 — Authentication UI (UI-first, pending backend auth)
 |--------------------------------------------------------------------------
 */
@@ -74,6 +86,7 @@ Route::prefix('mentor-dashboard')->name('mentor.')->group(function (): void {
     Route::get('/', [MentorDashboardController::class, 'overview'])->name('overview');
     Route::get('/kelas', [MentorDashboardController::class, 'courses'])->name('courses');
     Route::get('/kelas/buat/{slug?}', [MentorDashboardController::class, 'courseBuilder'])->name('course-builder');
+    Route::get('/kuis', [MentorDashboardController::class, 'quizzes'])->name('quizzes');
     Route::get('/produk-digital', [MentorDashboardController::class, 'products'])->name('products');
     Route::get('/peserta', [MentorDashboardController::class, 'learners'])->name('learners');
     Route::get('/pendapatan', [MentorDashboardController::class, 'earnings'])->name('earnings');
@@ -94,5 +107,6 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/komisi', [AdminDashboardController::class, 'commissions'])->name('commissions');
     Route::get('/payout', [AdminDashboardController::class, 'payouts'])->name('payouts');
     Route::get('/konten', [AdminDashboardController::class, 'content'])->name('content');
+    Route::get('/laporan', [AdminDashboardController::class, 'reports'])->name('reports');
     Route::get('/audit-log', [AdminDashboardController::class, 'auditLogs'])->name('audit-logs');
 });

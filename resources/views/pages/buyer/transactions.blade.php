@@ -94,6 +94,12 @@
                     <dd class="font-semibold text-ink" x-text="selectedOrder?.status"></dd>
                 </div>
             </dl>
+            <div class="mt-5 flex items-center justify-between border-t border-border pt-4">
+                <span class="text-xs text-slate-600">Invoice resmi tersedia setelah pembayaran terverifikasi.</span>
+                <x-ui.button type="button" @click="window.print()" variant="outline" size="sm">
+                    Cetak Invoice (UI)
+                </x-ui.button>
+            </div>
         </div>
     </div>
 </x-layouts.buyer>

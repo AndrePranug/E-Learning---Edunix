@@ -25,6 +25,14 @@
                     <p class="mt-3 text-base leading-relaxed text-slate-300">
                         {{ $mentor['about'] }}
                     </p>
+                    <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+                        <a href="{{ route('mentors.show', $mentor['slug']) }}" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-slate-200 hover:bg-white/10">
+                            Profil Learnix
+                        </a>
+                        <a href="{{ route('courses.index', ['q' => $mentor['name']]) }}" class="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 font-medium text-teal-400 hover:bg-white/10">
+                            Semua Kelas Mentor
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

@@ -13,7 +13,7 @@
                 Pilih kelas yang sesuai dengan target belajar Anda. Semua kelas menggunakan data demo lokal untuk pratinjau antarmuka.
             </p>
 
-            <form action="{{ route('courses.index') }}" method="GET" class="mt-6 grid gap-3 rounded-2xl border border-border bg-warm p-4 sm:grid-cols-2 lg:grid-cols-12">
+            <form x-data="{ filtering: false }" @submit="filtering = true" action="{{ route('courses.index') }}" method="GET" class="mt-6 grid gap-3 rounded-2xl border border-border bg-warm p-4 sm:grid-cols-2 lg:grid-cols-12">
                 <div class="lg:col-span-4">
                     <label for="catalog-q" class="block text-xs font-semibold text-ink mb-1.5">Cari Kelas</label>
                     <input
@@ -71,8 +71,9 @@
                 </div>
 
                 <div class="flex items-end gap-2 lg:col-span-1">
-                    <x-ui.button type="submit" variant="primary" class="w-full">
-                        Terapkan
+                    <x-ui.button type="submit" x-bind:disabled="filtering" variant="primary" class="w-full">
+                        <span x-show="!filtering">Terapkan</span>
+                        <span x-show="filtering" x-cloak>Memuat...</span>
                     </x-ui.button>
                 </div>
             </form>

@@ -157,10 +157,10 @@
         </div>
     </section>
 
-    {{-- 4. FEATURED COURSES WITH INTERACTIVE CATEGORY FILTER --}}
+    {{-- 4. FEATURED / POPULAR / LATEST COURSES WITH INTERACTIVE FILTER --}}
     <section
         id="katalog-unggulan"
-        x-data="{ activeCategory: 'all' }"
+        x-data="{ activeCategory: 'all', sortTab: 'unggulan' }"
         class="bg-warm py-16 sm:py-20"
     >
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -169,9 +169,21 @@
                 subtitle="Daftar kelas contoh (data demo) dengan silabus terstruktur dan praktik langsung."
             >
                 <x-slot:action>
-                    <x-ui.button :href="route('courses.index')" variant="outline" size="sm">
-                        Lihat Semua Kelas
-                    </x-ui.button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        @foreach (['unggulan' => 'Unggulan', 'populer' => 'Populer', 'terbaru' => 'Terbaru'] as $tKey => $tLabel)
+                            <button
+                                type="button"
+                                @click="sortTab = '{{ $tKey }}'"
+                                :class="sortTab === '{{ $tKey }}' ? 'bg-teal-600 text-white border-teal-600' : 'bg-surface text-ink border-border hover:bg-warm-alt'"
+                                class="rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                                {{ $tLabel }}
+                            </button>
+                        @endforeach
+                        <x-ui.button :href="route('courses.index')" variant="outline" size="sm">
+                            Lihat Semua Kelas
+                        </x-ui.button>
+                    </div>
                 </x-slot:action>
             </x-section-heading>
 

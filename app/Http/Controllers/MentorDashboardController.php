@@ -73,4 +73,11 @@ class MentorDashboardController extends Controller
             'profile' => DemoMentorData::profile(),
         ]);
     }
+
+    public function quizzes(): View
+    {
+        return view('pages.mentor.quizzes', [
+            'courses' => DemoMentorData::courses(),
+        ]);
+    }
 }

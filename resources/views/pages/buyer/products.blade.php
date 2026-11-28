@@ -1,5 +1,10 @@
 <x-layouts.buyer title="Produk Digital Saya — Dashboard Pembeli Learnix" heading="Produk Digital Saya">
-    <div x-data="{ downloadNotice: '' }" class="space-y-6">
+    <div x-data="{ query: '', downloadNotice: '' }" class="space-y-6">
+        <div class="rounded-2xl border border-border bg-surface p-4">
+            <label for="buyer-prod-search" class="sr-only">Cari produk digital</label>
+            <input id="buyer-prod-search" type="search" x-model="query" placeholder="Cari produk digital yang Anda miliki..." class="w-full max-w-md rounded-[10px] border border-border bg-warm/50 px-3.5 py-2 text-sm text-ink">
+        </div>
+
         <div x-show="downloadNotice !== ''" x-cloak>
             <x-ui.alert tone="info" title="Unduhan Terproteksi (UI-First)">
                 <span x-text="downloadNotice"></span>
@@ -8,7 +13,7 @@
 
         <div class="grid gap-6 md:grid-cols-2">
             @foreach ($products as $product)
-                <article class="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6">
+                <article x-show="@js(mb_strtolower($product['title'])).includes(query.toLowerCase())" class="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6">
                     <div>
                         <div class="flex items-center justify-between gap-2">
                             <x-ui.badge tone="teal">{{ $product['type'] }}</x-ui.badge>
@@ -46,6 +51,12 @@
                     </div>
                 </article>
             @endforeach
+        </div>
+
+        <div x-show="query.trim() !== '' && !@js(collect($products)->pluck('title')->all()).some(t => t.toLowerCase().includes(query.toLowerCase()))" x-cloak>
+            <x-ui.empty-state icon="folder-archive" title="Produk tidak ditemukan" description="Tidak ada produk digital yang cocok dengan kata kunci pencarian Anda.">
+                <x-ui.button type="button" @click="query = ''" variant="primary">Reset Pencarian</x-ui.button>
+            </x-ui.empty-state>
         </div>
     </div>
 </x-layouts.buyer>

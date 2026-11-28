@@ -28,6 +28,40 @@
             </div>
         </div>
 
+        <div class="grid gap-4 sm:grid-cols-4">
+            <div class="rounded-2xl border border-border bg-surface px-5 py-4">
+                <p class="text-xs text-slate-600">Total Pembeli (Demo)</p>
+                <p class="mt-1 text-lg font-bold text-ink">136</p>
+            </div>
+            <div class="rounded-2xl border border-border bg-surface px-5 py-4">
+                <p class="text-xs text-slate-600">Total Mentor (Demo)</p>
+                <p class="mt-1 text-lg font-bold text-ink">{{ $metrics['total_mentors'] }}</p>
+            </div>
+            <div class="rounded-2xl border border-border bg-surface px-5 py-4">
+                <p class="text-xs text-slate-600">Total Kelas (Demo)</p>
+                <p class="mt-1 text-lg font-bold text-ink">6</p>
+            </div>
+            <div class="rounded-2xl border border-border bg-surface px-5 py-4">
+                <p class="text-xs text-slate-600">Produk Digital (Demo)</p>
+                <p class="mt-1 text-lg font-bold text-ink">4</p>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-border bg-surface p-6">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-ink">Ringkasan Penjualan &amp; Pendapatan Mentor (Chart Demo)</h2>
+                <span class="text-xs text-slate-600">Estimasi Mentor: Rp 15.682.500</span>
+            </div>
+            <div class="mt-5 grid grid-cols-6 items-end gap-3 h-28">
+                @foreach ([['Jun', 40], ['Jul', 52], ['Agu', 48], ['Sep', 70], ['Okt', 82], ['Nov', 94]] as [$mon, $pct])
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                        <div class="w-full max-w-10 rounded-t-md bg-navy-900" style="height: {{ $pct }}%"></div>
+                        <span class="text-[11px] font-medium text-slate-600">{{ $mon }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
         <div class="grid gap-6 lg:grid-cols-12">
             {{-- Pending Moderation --}}
             <div class="rounded-2xl border border-border bg-surface p-6 lg:col-span-6">

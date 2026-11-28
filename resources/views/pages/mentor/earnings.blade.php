@@ -1,13 +1,17 @@
 <x-layouts.mentor title="Pendapatan & Komisi — Dashboard Mentor Learnix" heading="Pendapatan &amp; Buku Besar">
-    <div class="space-y-6">
+    <div x-data="{ selectedTx: null }" class="space-y-6">
         <x-ui.alert tone="info" title="Transparansi Komisi (Data Demo)">
             Setiap transaksi mencatat nilai penjualan kotor, potongan komisi platform ({{ $balances['default_commission_rate'] }}% default), dan pendapatan bersih mentor secara terpisah.
         </x-ui.alert>
 
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-4">
             <div class="rounded-2xl border border-border bg-surface p-5">
                 <p class="text-xs font-medium text-slate-600">Penjualan Kotor (Gross)</p>
                 <p class="mt-1.5 text-2xl font-extrabold text-ink">Rp {{ number_format($balances['gross_sales'], 0, ',', '.') }}</p>
+            </div>
+            <div class="rounded-2xl border border-border bg-surface p-5">
+                <p class="text-xs font-medium text-slate-600">Diskon &amp; Penyesuaian (Demo)</p>
+                <p class="mt-1.5 text-2xl font-extrabold text-slate-600">Rp 0</p>
             </div>
             <div class="rounded-2xl border border-border bg-surface p-5">
                 <p class="text-xs font-medium text-slate-600">Komisi Platform ({{ $balances['default_commission_rate'] }}%)</p>
@@ -30,6 +34,7 @@
                         <th class="px-5 py-3.5">Komisi</th>
                         <th class="px-5 py-3.5">Bersih Mentor</th>
                         <th class="px-5 py-3.5">Status Saldo</th>
+                        <th class="px-5 py-3.5 text-right">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-border">
@@ -45,6 +50,9 @@
                             <td class="px-5 py-4 font-bold text-ink">Rp {{ number_format($row['net'], 0, ',', '.') }}</td>
                             <td class="px-5 py-4">
                                 <x-ui.badge :tone="$row['tone']">{{ $row['balance_state'] }}</x-ui.badge>
+                            </td>
+                            <td class="px-5 py-4 text-right">
+                                <button type="button" @click="selectedTx = @js($row)" class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer">Detail</button>
                             </td>
                         </tr>
                     @endforeach
@@ -65,6 +73,36 @@
                     <p class="text-base font-extrabold text-teal-700">Bersih: Rp {{ number_format($row['net'], 0, ',', '.') }}</p>
                 </article>
             @endforeach
+        </div>
+        <div class="rounded-2xl border border-border bg-surface p-6">
+            <h2 class="text-base font-bold text-ink">Rincian Pendapatan per Produk / Kelas (Demo)</h2>
+            <div class="mt-4 divide-y divide-border text-sm">
+                <div class="flex items-center justify-between py-3">
+                    <span>Laravel 13 Monolith: Dari Fondasi hingga Arsitektur Marketplace</span>
+                    <span class="font-bold text-ink">Rp 2.539.800 (12 penjualan)</span>
+                </div>
+                <div class="flex items-center justify-between py-3">
+                    <span>Ebook Praktis: Checklist Keamanan &amp; Performa Laravel</span>
+                    <span class="font-bold text-ink">Rp 1.059.950 (18 penjualan)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="rounded-2xl border border-border bg-surface p-6">
+            <h2 class="text-base font-bold text-ink">Riwayat Refund &amp; Penyesuaian Saldo (Demo)</h2>
+            <p class="mt-2 text-sm text-slate-600">Tidak ada refund atau penyesuaian saldo pada periode demo saat ini.</p>
+        </div>
+
+        <div x-show="selectedTx !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">
+            <div @click.outside="selectedTx = null" class="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-3">
+                <h3 class="text-lg font-bold text-ink" x-text="selectedTx?.order_number"></h3>
+                <p class="text-sm text-ink" x-text="selectedTx?.item"></p>
+                <p class="text-xs text-slate-600" x-text="'Penjualan Kotor: Rp ' + Number(selectedTx?.gross || 0).toLocaleString('id-ID') + ' • Komisi ' + (selectedTx?.commission_rate || 0) + '%'"></p>
+                <p class="text-base font-extrabold text-teal-700" x-text="'Bersih Mentor: Rp ' + Number(selectedTx?.net || 0).toLocaleString('id-ID')"></p>
+                <div class="flex justify-end pt-2">
+                    <x-ui.button type="button" @click="selectedTx = null" variant="outline" size="sm">Tutup</x-ui.button>
+                </div>
+            </div>
         </div>
     </div>
 </x-layouts.mentor>

@@ -28,6 +28,21 @@
             </div>
         </div>
 
+        <div class="rounded-2xl border border-border bg-surface p-6">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-ink">Tren Penjualan Bulanan (Chart Demo)</h2>
+                <span class="text-xs text-slate-600">6 bulan terakhir</span>
+            </div>
+            <div class="mt-5 grid grid-cols-6 items-end gap-3 h-32">
+                @foreach ([['Jun', 35], ['Jul', 50], ['Agu', 42], ['Sep', 68], ['Okt', 75], ['Nov', 90]] as [$mon, $pct])
+                    <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                        <div class="w-full max-w-10 rounded-t-md bg-teal-600/85" style="height: {{ $pct }}%"></div>
+                        <span class="text-[11px] font-medium text-slate-600">{{ $mon }}</span>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+
         <div class="grid gap-6 lg:grid-cols-12">
             {{-- Courses Summary --}}
             <div class="rounded-2xl border border-border bg-surface p-6 lg:col-span-7">

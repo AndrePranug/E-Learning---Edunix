@@ -44,9 +44,46 @@
                     {{ $item['label'] }}
                 </a>
             @endforeach
+
+            <div x-data="{ open: false }" @keydown.escape.window="open = false" class="relative">
+                <button
+                    type="button"
+                    @click="open = !open"
+                    :aria-expanded="open.toString()"
+                    @class([
+                        'inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors cursor-pointer',
+                        'text-slate-200 hover:bg-white/10 hover:text-white' => $dark,
+                        'text-slate-600 hover:bg-warm hover:text-ink' => ! $dark,
+                    ])
+                >
+                    <span>Lainnya</span>
+                    <x-ui.icon name="chevron-down" class="h-3.5 w-3.5" />
+                </button>
+                <div
+                    x-show="open"
+                    x-cloak
+                    @click.outside="open = false"
+                    class="absolute left-0 mt-2 w-44 rounded-xl border border-border bg-surface p-1.5 text-ink shadow-lg"
+                >
+                    <a href="{{ route('about') }}" class="block rounded-lg px-3 py-2 text-xs font-medium hover:bg-warm">Tentang Kami</a>
+                    <a href="{{ route('contact') }}" class="block rounded-lg px-3 py-2 text-xs font-medium hover:bg-warm">Kontak</a>
+                    <a href="{{ route('cart.index') }}" class="block rounded-lg px-3 py-2 text-xs font-medium hover:bg-warm">Keranjang Belanja</a>
+                </div>
+            </div>
         </nav>
 
         <div class="hidden items-center gap-2.5 lg:flex">
+            <a
+                href="{{ route('cart.index') }}"
+                aria-label="Keranjang belanja"
+                @class([
+                    'inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors',
+                    'text-slate-200 hover:bg-white/10 hover:text-white' => $dark,
+                    'text-ink hover:bg-warm' => ! $dark,
+                ])
+            >
+                <x-ui.icon name="shopping-cart" class="h-4.5 w-4.5" />
+            </a>
             <a
                 href="{{ route('login') }}"
                 @class([

@@ -12,6 +12,7 @@
         ['label' => 'Pengaturan Komisi', 'icon' => 'wallet', 'href' => route('admin.commissions'), 'active' => request()->routeIs('admin.commissions')],
         ['label' => 'Payout Mentor', 'icon' => 'download', 'href' => route('admin.payouts'), 'active' => request()->routeIs('admin.payouts')],
         ['label' => 'Kategori, Kuis & CMS', 'icon' => 'layers', 'href' => route('admin.content'), 'active' => request()->routeIs('admin.content')],
+        ['label' => 'Laporan', 'icon' => 'file-text', 'href' => route('admin.reports'), 'active' => request()->routeIs('admin.reports')],
         ['label' => 'Audit Log', 'icon' => 'info', 'href' => route('admin.audit-logs'), 'active' => request()->routeIs('admin.audit-logs')],
     ];
 @endphp

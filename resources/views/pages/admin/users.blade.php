@@ -1,5 +1,5 @@
 <x-layouts.admin title="Pengguna & Mentor — Admin Learnix" heading="Manajemen Pengguna &amp; Mentor">
-    <div x-data="{ query: '', role: 'all', actionNotice: '' }" class="space-y-6">
+    <div x-data="{ query: '', role: 'all', selectedUser: null, newRole: 'Pembeli', actionNotice: '' }" class="space-y-6">
         <div class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
             <div class="w-full sm:max-w-xs">
                 <label for="admin-user-search" class="sr-only">Cari pengguna</label>
@@ -56,16 +56,39 @@
                             <td class="px-6 py-4 text-right">
                                 <button
                                     type="button"
-                                    @click="actionNotice = 'Konfirmasi perubahan status untuk ' + @js($user['name']) + ' akan dijalankan di server pada fase backend.'"
+                                    @click="selectedUser = @js($user); newRole = @js($user['role'])"
                                     class="text-xs font-semibold text-teal-700 hover:underline cursor-pointer"
                                 >
-                                    {{ $user['status'] === 'Suspended' ? 'Aktifkan' : ($user['status'] === 'Menunggu Persetujuan' ? 'Tinjau Mentor' : 'Kelola') }}
+                                    Detail &amp; Role
                                 </button>
                             </td>
                         </tr>
                     @endforeach
                 </tbody>
             </table>
+        </div>
+
+        <div x-show="selectedUser !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">
+            <div @click.outside="selectedUser = null" class="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-4">
+                <h3 class="text-lg font-bold text-ink" x-text="selectedUser?.name"></h3>
+                <p class="text-xs text-slate-600" x-text="(selectedUser?.email ?? '') + ' • Status: ' + (selectedUser?.status ?? '')"></p>
+                <div x-show="selectedUser?.role === 'Mentor'" class="rounded-xl border border-border bg-warm p-3.5 text-xs space-y-1">
+                    <p class="font-bold text-ink">Ringkasan Mentor (Demo)</p>
+                    <p class="text-slate-600">Kelas diterbitkan: 2 &bull; Produk Digital: 1 &bull; Pendapatan bersih: Rp 3.599.750</p>
+                </div>
+                <div>
+                    <label for="admin-user-role" class="block text-xs font-semibold text-ink mb-1">Ubah Role (UI Demo)</label>
+                    <select id="admin-user-role" x-model="newRole" class="w-full rounded-[10px] border border-border bg-warm/50 px-3 py-2 text-sm text-ink">
+                        <option>Pembeli</option>
+                        <option>Mentor</option>
+                        <option>Admin</option>
+                    </select>
+                </div>
+                <div class="flex flex-wrap justify-end gap-2 pt-2">
+                    <x-ui.button type="button" @click="selectedUser = null" variant="outline" size="sm">Tutup</x-ui.button>
+                    <x-ui.button type="button" @click="actionNotice = 'Perubahan role (' + newRole + ') / status untuk ' + selectedUser.name + ' dicatat di UI.'; selectedUser = null" variant="primary" size="sm">Simpan (UI Demo)</x-ui.button>
+                </div>
+            </div>
         </div>
 
         <div class="space-y-4 md:hidden">
@@ -79,5 +102,7 @@
                 </article>
             @endforeach
         </div>
+
+        <x-pagination :currentPage="1" :totalPages="1" :baseUrl="route('admin.users')" />
     </div>
 </x-layouts.admin>

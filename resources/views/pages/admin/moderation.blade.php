@@ -54,6 +54,15 @@
         <div x-show="selectedItem !== null" x-cloak role="dialog" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/70 p-4">
             <div @click.outside="selectedItem = null" class="w-full max-w-lg rounded-2xl border border-border bg-surface p-6 shadow-xl space-y-4">
                 <h3 class="text-lg font-bold text-ink" x-text="'Moderasi: ' + (selectedItem?.title ?? '')"></h3>
+                <div class="rounded-xl border border-border bg-warm p-3.5 text-xs text-slate-600 space-y-1">
+                    <p><strong class="text-ink">Tipe:</strong> <span x-text="selectedItem?.type"></span> &bull; <strong class="text-ink">Mentor:</strong> <span x-text="selectedItem?.mentor"></span></p>
+                    <p><strong class="text-ink">Harga:</strong> <span x-text="'Rp ' + Number(selectedItem?.price || 0).toLocaleString('id-ID')"></span> &bull; <strong class="text-ink">Status:</strong> <span x-text="selectedItem?.status"></span></p>
+                </div>
+
+                <div>
+                    <label for="mod-edit-title" class="block text-xs font-semibold text-ink mb-1">Edit Judul / Catatan Admin (UI Demo)</label>
+                    <input id="mod-edit-title" type="text" x-model="selectedItem.title" class="w-full rounded-[10px] border border-border bg-warm/50 px-3 py-2 text-xs text-ink">
+                </div>
 
                 <div class="space-y-2">
                     <label class="flex items-center gap-2 text-sm text-ink cursor-pointer">
@@ -63,6 +72,10 @@
                     <label class="flex items-center gap-2 text-sm text-ink cursor-pointer">
                         <input type="radio" value="reject" x-model="decision" class="accent-teal-600">
                         <span>Tolak / Minta Perbaikan</span>
+                    </label>
+                    <label class="flex items-center gap-2 text-sm text-ink cursor-pointer">
+                        <input type="radio" value="unpublish" x-model="decision" class="accent-teal-600">
+                        <span>Unpublish / Arsipkan Konten</span>
                     </label>
                 </div>
 

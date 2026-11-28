@@ -79,5 +79,20 @@
                 </article>
             @endforeach
         </div>
+
+        <div
+            x-show="query.trim() !== '' && !@js(collect($courses)->pluck('title')->all()).some(t => t.toLowerCase().includes(query.toLowerCase()))"
+            x-cloak
+        >
+            <x-ui.empty-state
+                icon="book-open"
+                title="Kelas tidak ditemukan"
+                description="Tidak ada kelas yang cocok dengan kata kunci pencarian Anda."
+            >
+                <x-ui.button type="button" @click="query = ''; filter = 'all'" variant="primary">
+                    Reset Pencarian
+                </x-ui.button>
+            </x-ui.empty-state>
+        </div>
     </div>
 </x-layouts.buyer>

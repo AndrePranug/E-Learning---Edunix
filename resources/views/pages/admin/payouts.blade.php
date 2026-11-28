@@ -44,6 +44,16 @@
                         >
                             Proses Payout
                         </x-ui.button>
+                    @else
+                        <x-ui.button
+                            type="button"
+                            @click="selectedPayout = @js($payout); transferRef = 'TRF-DEMO-20261105'"
+                            variant="ghost"
+                            size="sm"
+                            class="shrink-0"
+                        >
+                            Detail Payout
+                        </x-ui.button>
                     @endif
                 </article>
             @endforeach
@@ -65,6 +75,7 @@
 
                 <div class="flex flex-wrap justify-end gap-2 pt-2">
                     <x-ui.button type="button" @click="selectedPayout = null" variant="outline" size="sm">Batal</x-ui.button>
+                    <x-ui.button type="button" @click="processPayout('Ditolak')" variant="outline" size="sm">Tolak</x-ui.button>
                     <x-ui.button type="button" @click="processPayout('Disetujui')" variant="secondary" size="sm">Setujui</x-ui.button>
                     <x-ui.button type="button" @click="processPayout('Dibayarkan')" variant="primary" size="sm">Tandai Dibayarkan</x-ui.button>
                 </div>

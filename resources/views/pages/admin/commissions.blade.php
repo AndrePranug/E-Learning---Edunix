@@ -101,5 +101,36 @@
                 @endforeach
             </div>
         </div>
+
+        {{-- Commission Transaction Breakdown --}}
+        <div class="rounded-2xl border border-border bg-surface p-6">
+            <h2 class="text-base font-bold text-ink">Rincian Komisi per Transaksi (Demo)</h2>
+            <div class="mt-4 divide-y divide-border text-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 py-3">
+                    <div>
+                        <p class="font-semibold text-ink">ORD-DEMO-20261122 &mdash; Laravel 13 Monolith</p>
+                        <p class="text-xs text-slate-600">Gross Rp 249.000 &bull; Komisi 15%</p>
+                    </div>
+                    <div class="text-right text-xs">
+                        <p class="font-bold text-ink">Platform: Rp 37.350</p>
+                        <p class="font-bold text-teal-700">Mentor: Rp 211.650</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {{-- Commission History --}}
+        <div class="rounded-2xl border border-border bg-surface p-6">
+            <h2 class="text-base font-bold text-ink">Riwayat Perubahan Komisi (Demo)</h2>
+            <div class="mt-4 divide-y divide-border text-sm">
+                <div class="flex items-center justify-between py-3">
+                    <div>
+                        <p class="font-semibold text-ink">Komisi Default Platform ditetapkan 15%</p>
+                        <p class="text-xs text-slate-600">28 Nov 2026 &bull; Oleh Admin Demo</p>
+                    </div>
+                    <x-ui.badge tone="neutral">Aktif</x-ui.badge>
+                </div>
+            </div>
+        </div>
     </div>
 </x-layouts.admin>
