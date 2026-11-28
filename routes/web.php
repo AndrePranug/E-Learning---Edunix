@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\AuthUiController;
+use App\Http\Controllers\BuyerDashboardController;
+use App\Http\Controllers\MentorDashboardController;
 use App\Http\Controllers\PublicController;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -38,19 +41,58 @@ Route::get('/kebijakan-privasi', [PublicController::class, 'privacy'])->name('pr
 
 /*
 |--------------------------------------------------------------------------
-| Phase 4 — Authentication UI (Scheduled Next)
+| Phase 4 — Authentication UI (UI-first, pending backend auth)
 |--------------------------------------------------------------------------
 */
-Route::get('/masuk', fn (Request $request) => app(PublicController::class)->upcoming(
-    $request,
-    'Masuk ke Akun Learnix',
-    'Phase 4 — Authentication UI',
-    'Halaman login akun Pembeli, Mentor, dan Admin (termasuk tombol Google OAuth) akan dibangun pada Phase 4.'
-))->name('login');
+Route::get('/masuk', [AuthUiController::class, 'login'])->name('login');
+Route::get('/daftar', [AuthUiController::class, 'register'])->name('register');
+Route::get('/lupa-password', [AuthUiController::class, 'forgotPassword'])->name('password.request');
+Route::get('/reset-password', [AuthUiController::class, 'resetPassword'])->name('password.reset');
+Route::get('/verifikasi-email', [AuthUiController::class, 'verifyEmail'])->name('verification.notice');
 
-Route::get('/daftar', fn (Request $request) => app(PublicController::class)->upcoming(
-    $request,
-    'Daftar Akun Baru',
-    'Phase 4 — Authentication UI',
-    'Halaman registrasi akun baru untuk Pembeli maupun calon Mentor akan dibangun pada Phase 4.'
-))->name('register');
+/*
+|--------------------------------------------------------------------------
+| Phase 5 — Buyer Dashboard UI (UI-first with DemoBuyerData)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('dashboard')->name('buyer.')->group(function (): void {
+    Route::get('/', [BuyerDashboardController::class, 'overview'])->name('overview');
+    Route::get('/kelas', [BuyerDashboardController::class, 'courses'])->name('courses');
+    Route::get('/belajar/{slug}', [BuyerDashboardController::class, 'player'])->name('player');
+    Route::get('/produk-digital', [BuyerDashboardController::class, 'products'])->name('products');
+    Route::get('/kuis', [BuyerDashboardController::class, 'quizzes'])->name('quizzes');
+    Route::get('/transaksi', [BuyerDashboardController::class, 'transactions'])->name('transactions');
+    Route::get('/profil', [BuyerDashboardController::class, 'profile'])->name('profile');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Phase 6 — Mentor Dashboard UI (UI-first with DemoMentorData)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('mentor-dashboard')->name('mentor.')->group(function (): void {
+    Route::get('/', [MentorDashboardController::class, 'overview'])->name('overview');
+    Route::get('/kelas', [MentorDashboardController::class, 'courses'])->name('courses');
+    Route::get('/kelas/buat/{slug?}', [MentorDashboardController::class, 'courseBuilder'])->name('course-builder');
+    Route::get('/produk-digital', [MentorDashboardController::class, 'products'])->name('products');
+    Route::get('/peserta', [MentorDashboardController::class, 'learners'])->name('learners');
+    Route::get('/pendapatan', [MentorDashboardController::class, 'earnings'])->name('earnings');
+    Route::get('/payout', [MentorDashboardController::class, 'payouts'])->name('payouts');
+    Route::get('/profil', [MentorDashboardController::class, 'profile'])->name('profile');
+});
+
+/*
+|--------------------------------------------------------------------------
+| Phase 7 — Admin Dashboard UI (UI-first with DemoAdminData)
+|--------------------------------------------------------------------------
+*/
+Route::prefix('admin')->name('admin.')->group(function (): void {
+    Route::get('/', [AdminDashboardController::class, 'overview'])->name('overview');
+    Route::get('/pengguna', [AdminDashboardController::class, 'users'])->name('users');
+    Route::get('/moderasi', [AdminDashboardController::class, 'moderation'])->name('moderation');
+    Route::get('/transaksi', [AdminDashboardController::class, 'orders'])->name('orders');
+    Route::get('/komisi', [AdminDashboardController::class, 'commissions'])->name('commissions');
+    Route::get('/payout', [AdminDashboardController::class, 'payouts'])->name('payouts');
+    Route::get('/konten', [AdminDashboardController::class, 'content'])->name('content');
+    Route::get('/audit-log', [AdminDashboardController::class, 'auditLogs'])->name('audit-logs');
+});

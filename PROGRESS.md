@@ -144,7 +144,7 @@ Development mode:
 
 Current Development Mode: FRONTEND
 
-Current Active Phase: PHASE 3 (DESIGN.md: Catalog & Detail Pages) — REVIEW
+Current Active Phase: PHASE 8 (DESIGN.md: UI Review) — REVIEW
 
 ---
 
@@ -354,7 +354,7 @@ Status: REVIEW
 
 # 6. PHASE 2 — FRONTEND / AUTHENTICATION UI
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FRONTEND
 
@@ -364,16 +364,16 @@ Membangun tampilan autentikasi sebelum backend authentication diimplementasikan.
 
 ## Tasks
 
-- [ ] Login page.
-- [ ] Register page.
-- [ ] Forgot password page.
-- [ ] Reset password page.
-- [ ] Email verification UI.
-- [ ] Google login button.
-- [ ] Authentication validation UI.
-- [ ] Error state.
-- [ ] Loading state.
-- [ ] Responsive layout.
+- [x] Login page.
+- [x] Register page.
+- [x] Forgot password page.
+- [x] Reset password page.
+- [x] Email verification UI.
+- [x] Google login button.
+- [x] Authentication validation UI.
+- [x] Error state.
+- [x] Loading state.
+- [x] Responsive layout.
 
 ## Acceptance Criteria
 
@@ -387,7 +387,7 @@ Membangun tampilan autentikasi sebelum backend authentication diimplementasikan.
 
 # 7. PHASE 3 — FRONTEND / BUYER DASHBOARD
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FRONTEND
 
@@ -479,7 +479,7 @@ Membangun dashboard pembeli menggunakan Blade dan mock data.
 
 # 8. PHASE 4 — FRONTEND / MENTOR DASHBOARD
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FRONTEND
 
@@ -637,7 +637,7 @@ Membangun seluruh UI dashboard mentor.
 
 # 9. PHASE 5 — FRONTEND / ADMIN DASHBOARD
 
-Status: NOT_STARTED
+Status: REVIEW
 
 Development Mode: FRONTEND
 
@@ -1469,16 +1469,16 @@ FRONTEND
 
 ## Current Phase
 
-PHASE 3 (Catalog & Detail Pages) — REVIEW
+PHASE 8 (UI Review & Integration Readiness) — REVIEW
 
 ## Current Task
 
-Public Catalogs, Details, Free Quiz, Blog & Static Pages (Review)
+UI-First Phase 1–8 Complete (Pending Live Browser Visual Check)
 
 ## Next Tasks
 
-1. Visual & responsive browser review for Phase 1–3 (when Chrome remote debugging is active).
-2. Proceed to Phase 4 — Authentication UI (Login, Register, Forgot/Reset Password, Email Verification).
+1. Optional: Enable Chrome remote debugging (`chrome://inspect/#remote-debugging`) or open locally via `php artisan serve` / Laragon to visually inspect breakpoints (360px, 430px, 768px, 1280px, 1440px).
+2. Proceed to Backend Integration Phase (MySQL schema, Authentication & Google OAuth, Course/Product models, Order/Payment, Commission & Payouts).
 
 ## Blockers
 

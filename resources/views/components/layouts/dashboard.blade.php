@@ -1,6 +1,7 @@
 @props([
     'title' => 'Dashboard — Learnix',
     'roleLabel' => 'Pembeli',
+    'heading' => null,
     'navItems' => [],
 ])
 
@@ -41,9 +42,19 @@
                     </span>
                     <span class="font-bold tracking-tight">Learnix</span>
                 </a>
-                <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-teal-400">
-                    {{ $roleLabel }}
-                </span>
+                <div class="flex items-center gap-2">
+                    <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-teal-400">
+                        {{ $roleLabel }}
+                    </span>
+                    <button
+                        type="button"
+                        @click="sidebarOpen = false"
+                        aria-label="Tutup menu dashboard"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-300 hover:bg-white/10 hover:text-white lg:hidden cursor-pointer"
+                    >
+                        <x-ui.icon name="x" class="h-4 w-4" />
+                    </button>
+                </div>
             </div>
 
             <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-4">

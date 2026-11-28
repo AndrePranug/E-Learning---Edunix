@@ -5,12 +5,12 @@
 
 @php
     $navItems = [
-        ['label' => 'Ringkasan', 'icon' => 'layout-dashboard', 'href' => '#', 'active' => true],
-        ['label' => 'Kelas Saya', 'icon' => 'book-open', 'href' => '#'],
-        ['label' => 'Produk Digital', 'icon' => 'folder-archive', 'href' => '#'],
-        ['label' => 'Riwayat Kuis', 'icon' => 'award', 'href' => '#'],
-        ['label' => 'Transaksi', 'icon' => 'wallet', 'href' => '#'],
-        ['label' => 'Profil & Akun', 'icon' => 'user', 'href' => '#'],
+        ['label' => 'Ringkasan', 'icon' => 'layout-dashboard', 'href' => route('buyer.overview'), 'active' => request()->routeIs('buyer.overview')],
+        ['label' => 'Kelas Saya', 'icon' => 'book-open', 'href' => route('buyer.courses'), 'active' => request()->routeIs('buyer.courses') || request()->routeIs('buyer.player')],
+        ['label' => 'Produk Digital', 'icon' => 'folder-archive', 'href' => route('buyer.products'), 'active' => request()->routeIs('buyer.products')],
+        ['label' => 'Riwayat Kuis', 'icon' => 'award', 'href' => route('buyer.quizzes'), 'active' => request()->routeIs('buyer.quizzes')],
+        ['label' => 'Transaksi', 'icon' => 'wallet', 'href' => route('buyer.transactions'), 'active' => request()->routeIs('buyer.transactions')],
+        ['label' => 'Profil & Akun', 'icon' => 'user', 'href' => route('buyer.profile'), 'active' => request()->routeIs('buyer.profile')],
     ];
 @endphp
 
