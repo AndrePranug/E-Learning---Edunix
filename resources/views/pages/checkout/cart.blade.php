@@ -1,6 +1,6 @@
 <x-layouts.public
-    title="Keranjang Belanja — Learnix"
-    description="Tinjau kelas dan produk digital yang akan Anda beli di Learnix."
+    title="Keranjang Belanja — Edunix"
+    description="Tinjau kelas dan produk digital yang akan Anda beli di Edunix."
     :headerDark="false"
 >
     <section
@@ -23,11 +23,11 @@
             },
             applyPromo() {
                 this.promoError = '';
-                if (this.promoCode.trim().toUpperCase() === 'LEARNIX10') {
+                if (this.promoCode.trim().toUpperCase() === 'Edunix10') {
                     this.promoApplied = true;
                 } else {
                     this.promoApplied = false;
-                    this.promoError = 'Kode promo demo tidak dikenali. Gunakan LEARNIX10 untuk simulasi diskon 10%.';
+                    this.promoError = 'Kode promo demo tidak dikenali. Gunakan Edunix10 untuk simulasi diskon 10%.';
                 }
             }
         }"
@@ -98,13 +98,13 @@
                     <h2 class="text-lg font-bold text-ink">Ringkasan Pesanan</h2>
 
                     <div class="mt-5">
-                        <label for="cart-promo" class="block text-xs font-semibold text-ink mb-1.5">Kode Promo (Opsional — Demo: LEARNIX10)</label>
+                        <label for="cart-promo" class="block text-xs font-semibold text-ink mb-1.5">Kode Promo (Opsional — Demo: Edunix10)</label>
                         <div class="flex gap-2">
                             <input
                                 id="cart-promo"
                                 type="text"
                                 x-model="promoCode"
-                                placeholder="LEARNIX10"
+                                placeholder="Edunix10"
                                 class="flex-1 rounded-[10px] border border-border bg-warm/50 px-3 py-2 text-sm text-ink focus:border-teal-600 focus:bg-surface focus:outline-none"
                             >
                             <x-ui.button type="button" @click="applyPromo()" variant="outline" size="sm">Pakai</x-ui.button>

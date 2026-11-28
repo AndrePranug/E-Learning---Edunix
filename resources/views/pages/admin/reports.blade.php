@@ -1,4 +1,4 @@
-<x-layouts.admin title="Laporan Platform — Admin Learnix" heading="Laporan & Ringkasan Penjualan">
+<x-layouts.admin title="Laporan Platform — Admin Edunix" heading="Laporan & Ringkasan Penjualan">
     <div x-data="{ reportType: 'sales', dateFrom: '2026-11-01', dateTo: '2026-11-30', exportNotice: '' }" class="space-y-6">
         <div class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 lg:flex-row lg:items-center lg:justify-between">
             <div class="flex flex-wrap gap-2">

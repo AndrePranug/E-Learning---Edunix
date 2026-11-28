@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Dashboard Pembeli — Learnix',
+    'title' => 'Dashboard Pembeli — Edunix',
     'heading' => 'Ringkasan Belajar',
 ])
 

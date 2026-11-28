@@ -1,5 +1,5 @@
 <x-layouts.public
-    title="Checkout — Learnix"
+    title="Checkout — Edunix"
     description="Selesaikan ringkasan pembayaran untuk kelas dan produk digital pilihan Anda."
     :headerDark="false"
 >
@@ -10,7 +10,7 @@
     <section
         x-data="{
             name: 'Bagus Santoso',
-            email: 'bagus.demo@learnix.test',
+            email: 'bagus.demo@Edunix.test',
             method: 'va',
             agree: false,
             error: '',
@@ -100,7 +100,7 @@
                         <label class="mt-5 flex cursor-pointer items-start gap-2.5 text-xs text-slate-600">
                             <input type="checkbox" x-model="agree" class="mt-0.5 h-4 w-4 accent-teal-600">
                             <span>
-                                Saya menyetujui <a href="{{ route('terms') }}" class="font-semibold text-ink underline">Syarat &amp; Ketentuan</a> pembelian satuan Learnix.
+                                Saya menyetujui <a href="{{ route('terms') }}" class="font-semibold text-ink underline">Syarat &amp; Ketentuan</a> pembelian satuan Edunix.
                             </span>
                         </label>
                     </div>

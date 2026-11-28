@@ -1,6 +1,6 @@
 <x-layouts.public
-    title="Hubungi Kami — Learnix"
-    description="Kirim pertanyaan seputar kelas, produk digital, atau kemitraan mentor di Learnix."
+    title="Hubungi Kami — Edunix"
+    description="Kirim pertanyaan seputar kelas, produk digital, atau kemitraan mentor di Edunix."
     :headerDark="false"
 >
     <section class="bg-warm py-12 sm:py-16">
@@ -26,7 +26,7 @@
             >
                 <p class="text-xs font-semibold text-teal-700">Bantuan Pengguna</p>
                 <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
-                    Hubungi Tim Learnix
+                    Hubungi Tim Edunix
                 </h1>
                 <p class="mt-2 text-sm leading-relaxed text-slate-600">
                     Punya pertanyaan mengenai kelas, produk digital, atau pendaftaran mentor? Gunakan formulir di bawah ini.

@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Course Builder — Dashboard Mentor Learnix" :heading="$course ? 'Edit Kelas' : 'Buat Kelas Baru'">
+<x-layouts.mentor title="Course Builder — Dashboard Mentor Edunix" :heading="$course ? 'Edit Kelas' : 'Buat Kelas Baru'">
     <div
         x-data="{
             tab: 'info',

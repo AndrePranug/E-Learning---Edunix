@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Profil Mentor — Learnix" heading="Profil &amp; Pengaturan Mentor">
+<x-layouts.mentor title="Profil Mentor — Edunix" heading="Profil &amp; Pengaturan Mentor">
     <div
         x-data="{
             name: @js($profile['name']),

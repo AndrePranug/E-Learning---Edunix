@@ -8,7 +8,7 @@
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
                         </svg>
                     </span>
-                    <span class="text-lg font-bold tracking-tight">Learnix</span>
+                    <span class="text-lg font-bold tracking-tight">Edunix</span>
                 </a>
                 <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-300">
                     Platform pembelajaran online dan marketplace produk digital. Beli kelas atau materi praktis secara satuan tanpa biaya langganan wajib.
@@ -54,7 +54,7 @@
         </div>
 
         <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center">
-            <p>&copy; {{ date('Y') }} Learnix. Seluruh hak cipta dilindungi.</p>
+            <p>&copy; {{ date('Y') }} Edunix. Seluruh hak cipta dilindungi.</p>
             <p>Antarmuka tahap UI-first dengan data demo lokal.</p>
         </div>
     </div>

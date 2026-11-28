@@ -1,5 +1,5 @@
 <x-layouts.public
-    :title="$title . ' — Learnix'"
+    :title="$title . ' — Edunix'"
     :headerDark="false"
 >
     <section class="bg-warm py-12 sm:py-16">

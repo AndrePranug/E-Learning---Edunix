@@ -1,4 +1,4 @@
-<x-layouts.public title="Halaman Tidak Ditemukan (404) — Learnix" :headerDark="false">
+<x-layouts.public title="Halaman Tidak Ditemukan (404) — Edunix" :headerDark="false">
     <section class="bg-warm py-20 sm:py-28">
         <div class="mx-auto max-w-xl px-4 text-center sm:px-6">
             <x-ui.badge tone="navy">404</x-ui.badge>

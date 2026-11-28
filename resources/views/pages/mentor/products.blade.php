@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Produk Digital Mentor — Learnix" heading="Produk Digital Saya">
+<x-layouts.mentor title="Produk Digital Mentor — Edunix" heading="Produk Digital Saya">
     <div x-data="{ showForm: false, isBundle: false, bundleFiles: ['modul-utama.pdf', 'template-kerja.xlsx'], newFile: '', previewItem: null, notice: '' }" class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <p class="text-sm text-slate-600">Kelola ebook, template, worksheet, dan bundle file Anda (data demo).</p>

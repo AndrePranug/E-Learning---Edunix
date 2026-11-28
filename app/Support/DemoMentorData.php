@@ -12,10 +12,10 @@ final class DemoMentorData
     {
         return [
             'name' => 'Raka Pratama',
-            'email' => 'raka.mentor@learnix.test',
+            'email' => 'raka.mentor@Edunix.test',
             'expertise' => 'Principal Backend Engineer',
             'bio' => 'Membantu developer membangun aplikasi Laravel yang terstruktur, aman, dan mudah dirawat jangka panjang.',
-            'website' => 'https://learnix.test/mentor/raka-pratama',
+            'website' => 'https://Edunix.test/mentor/raka-pratama',
         ];
     }
 

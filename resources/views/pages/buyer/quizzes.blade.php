@@ -1,4 +1,4 @@
-<x-layouts.buyer title="Riwayat Kuis — Dashboard Pembeli Learnix" heading="Riwayat Kuis">
+<x-layouts.buyer title="Riwayat Kuis — Dashboard Pembeli Edunix" heading="Riwayat Kuis">
     <div x-data="{ selectedAttempt: null }" class="space-y-6">
         <x-ui.alert tone="info" title="Catatan Evaluasi">
             Skor kuis mencerminkan latihan pada materi pembelajaran (data demo) dan bukan merupakan penilaian sertifikasi resmi.

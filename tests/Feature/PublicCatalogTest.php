@@ -87,7 +87,7 @@ class PublicCatalogTest extends TestCase
             ->assertSee('Artikel Lainnya');
 
         $this->get(route('about'))->assertStatus(200)->assertSee('Untuk Pembeli');
-        $this->get(route('contact'))->assertStatus(200)->assertSee('Hubungi Tim Learnix');
+        $this->get(route('contact'))->assertStatus(200)->assertSee('Hubungi Tim Edunix');
         $this->get(route('terms'))->assertStatus(200)->assertSee('Syarat & Ketentuan');
         $this->get(route('privacy'))->assertStatus(200)->assertSee('Kebijakan Privasi');
     }

@@ -15,7 +15,7 @@ class AuthUiTest extends TestCase
 
         $this->get(route('register'))
             ->assertStatus(200)
-            ->assertSee('Buat Akun Learnix')
+            ->assertSee('Buat Akun Edunix')
             ->assertSee('Daftar dengan Google');
 
         $this->get(route('password.request'))

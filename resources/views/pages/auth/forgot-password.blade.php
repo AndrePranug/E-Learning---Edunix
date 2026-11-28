@@ -1,5 +1,5 @@
 <x-layouts.auth
-    title="Lupa Kata Sandi — Learnix"
+    title="Lupa Kata Sandi — Edunix"
     asideTitle="Pulihkan Akses Akun Anda"
     asideSubtitle="Masukkan alamat email yang terdaftar untuk menerima tautan pengaturan ulang kata sandi."
 >

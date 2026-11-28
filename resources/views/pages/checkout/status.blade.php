@@ -1,4 +1,4 @@
-<x-layouts.public :title="$title . ' — Learnix'" :headerDark="false">
+<x-layouts.public :title="$title . ' — Edunix'" :headerDark="false">
     <section class="bg-warm py-16 sm:py-24">
         <div class="mx-auto max-w-xl px-4 sm:px-6 lg:px-8">
             <div class="rounded-2xl border border-border bg-surface p-6 sm:p-10 text-center">

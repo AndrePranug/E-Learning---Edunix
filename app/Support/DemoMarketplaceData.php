@@ -601,7 +601,7 @@ final class DemoMarketplaceData
                 'title' => 'Mengapa Belajar per Kelas Lebih Efektif daripada Menumpuk Langganan',
                 'category' => 'Strategi Belajar',
                 'reading_time' => '4 menit baca',
-                'author' => 'Tim Redaksi Learnix',
+                'author' => 'Tim Redaksi Edunix',
                 'published_label' => 'Artikel Demo',
                 'excerpt' => 'Membeli kelas sesuai kebutuhan spesifik membantu peserta menyelesaikan materi hingga tuntas tanpa tekanan waktu langganan bulanan.',
                 'image' => 'images/course-dev.jpg',
@@ -617,7 +617,7 @@ final class DemoMarketplaceData
                 'title' => 'Panduan Ringkas Menyusun Kurikulum Kelas Video & Bacaan untuk Mentor',
                 'category' => 'Untuk Mentor',
                 'reading_time' => '5 menit baca',
-                'author' => 'Tim Redaksi Learnix',
+                'author' => 'Tim Redaksi Edunix',
                 'published_label' => 'Artikel Demo',
                 'excerpt' => 'Kombinasi video berdurasi ringkas, ringkasan teks, dan kuis singkat membantu peserta memahami konsep lebih cepat.',
                 'image' => 'images/course-design.svg',
@@ -633,7 +633,7 @@ final class DemoMarketplaceData
                 'title' => 'Kapan Sebaiknya Memilih Template & Ebook Dibanding Kelas Video?',
                 'category' => 'Produk Digital',
                 'reading_time' => '3 menit baca',
-                'author' => 'Tim Redaksi Learnix',
+                'author' => 'Tim Redaksi Edunix',
                 'published_label' => 'Artikel Demo',
                 'excerpt' => 'Memahami perbedaan kebutuhan antara mempelajari konsep baru dan mempercepat eksekusi kerja dengan aset digital siap pakai.',
                 'image' => 'images/course-data.svg',
@@ -674,8 +674,8 @@ final class DemoMarketplaceData
     {
         return [
             [
-                'question' => 'Apakah saya harus berlangganan bulanan untuk belajar di Learnix?',
-                'answer' => 'Tidak. Learnix menggunakan model pembelian per kelas atau per produk digital. Anda hanya membayar materi yang benar-benar ingin Anda pelajari atau miliki.',
+                'question' => 'Apakah saya harus berlangganan bulanan untuk belajar di Edunix?',
+                'answer' => 'Tidak. Edunix menggunakan model pembelian per kelas atau per produk digital. Anda hanya membayar materi yang benar-benar ingin Anda pelajari atau miliki.',
             ],
             [
                 'question' => 'Bagaimana akses materi setelah membeli kelas atau produk digital?',
@@ -686,7 +686,7 @@ final class DemoMarketplaceData
                 'answer' => 'Ya. Kuis gratis publik dapat diakses langsung oleh pengunjung. Jika Anda masuk ke akun, riwayat hasil kuis juga dapat disimpan di dashboard Anda.',
             ],
             [
-                'question' => 'Bagaimana cara bergabung sebagai mentor di Learnix?',
+                'question' => 'Bagaimana cara bergabung sebagai mentor di Edunix?',
                 'answer' => 'Anda dapat mendaftar akun dan mengajukan materi kelas atau produk digital melalui dashboard Mentor. Setiap konten akan melalui peninjauan kualitas sebelum dipublikasikan.',
             ],
         ];

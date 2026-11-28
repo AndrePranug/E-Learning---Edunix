@@ -272,7 +272,7 @@ class PublicController extends Controller
             'sections' => [
                 [
                     'heading' => '1. Model Pembelian Satuan',
-                    'body' => 'Learnix menyediakan kelas online dan produk digital yang dibeli secara satuan per item. Tidak ada biaya langganan bulanan wajib bagi pembeli.',
+                    'body' => 'Edunix menyediakan kelas online dan produk digital yang dibeli secara satuan per item. Tidak ada biaya langganan bulanan wajib bagi pembeli.',
                 ],
                 [
                     'heading' => '2. Hak Akses Materi & Produk Digital',

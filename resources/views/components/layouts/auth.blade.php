@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Akun — Learnix',
+    'title' => 'Akun — Edunix',
     'asideTitle' => 'Belajar Terarah Bersama Mentor Praktisi',
     'asideSubtitle' => 'Akses kelas video, materi bacaan, produk digital, dan riwayat kuis Anda dalam satu akun.',
 ])
@@ -24,7 +24,7 @@
                         <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
                     </svg>
                 </span>
-                <span class="text-lg font-bold tracking-tight text-ink">Learnix</span>
+                <span class="text-lg font-bold tracking-tight text-ink">Edunix</span>
             </a>
 
             <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-ink transition-colors">
@@ -40,7 +40,7 @@
             <aside class="hidden lg:col-span-5 lg:flex lg:flex-col lg:justify-between bg-navy-950 p-10 text-white">
                 <div>
                     <span class="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2.5 py-1 text-xs font-medium text-cyan-300">
-                        Learnix Platform
+                        Edunix Platform
                     </span>
                     <h2 class="mt-5 text-2xl font-bold leading-snug text-white">
                         {{ $asideTitle }}

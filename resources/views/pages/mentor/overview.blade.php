@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Ringkasan Mentor — Learnix" heading="Ringkasan Mentor">
+<x-layouts.mentor title="Ringkasan Mentor — Edunix" heading="Ringkasan Mentor">
     <div class="space-y-8">
         <x-ui.alert tone="info" title="Pratinjau Dashboard Mentor (Data Demo)">
             Seluruh angka penjualan, saldo, dan komisi di bawah ini merupakan data contoh untuk pratinjau antarmuka Phase 6.

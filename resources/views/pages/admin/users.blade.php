@@ -1,4 +1,4 @@
-<x-layouts.admin title="Pengguna & Mentor — Admin Learnix" heading="Manajemen Pengguna &amp; Mentor">
+<x-layouts.admin title="Pengguna & Mentor — Admin Edunix" heading="Manajemen Pengguna &amp; Mentor">
     <div x-data="{ query: '', role: 'all', selectedUser: null, newRole: 'Pembeli', actionNotice: '' }" class="space-y-6">
         <div class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
             <div class="w-full sm:max-w-xs">

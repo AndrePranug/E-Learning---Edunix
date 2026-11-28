@@ -1,5 +1,5 @@
 <x-layouts.public
-    :title="$quiz['title'] . ' — Kuis Gratis Learnix'"
+    :title="$quiz['title'] . ' — Kuis Gratis Edunix'"
     :description="$quiz['description']"
     :headerDark="false"
 >

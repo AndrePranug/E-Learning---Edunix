@@ -1,5 +1,5 @@
 <x-layouts.public
-    title="Learnix — Platform E-Learning & Produk Digital"
+    title="Edunix — Platform E-Learning & Produk Digital"
     description="Belajar keterampilan praktis bersama mentor berpengalaman melalui kelas online satuan, produk digital siap pakai, dan kuis gratis."
     :headerDark="true"
 >
@@ -107,7 +107,7 @@
                         Dirancang untuk Belajar Fokus, Bukan Sekadar Menumpuk Materi.
                     </h2>
                     <p class="mt-3 text-base leading-relaxed text-slate-600">
-                        Learnix memisahkan kebutuhan belajar Anda menjadi format yang jelas: kelas terstruktur untuk pendalaman keterampilan, serta produk digital untuk kebutuhan kerja harian.
+                        Edunix memisahkan kebutuhan belajar Anda menjadi format yang jelas: kelas terstruktur untuk pendalaman keterampilan, serta produk digital untuk kebutuhan kerja harian.
                     </p>
                     <div class="mt-6">
                         <x-ui.button :href="route('about')" variant="outline">

@@ -1,4 +1,4 @@
-<x-layouts.buyer title="Dashboard Pembeli — Learnix" heading="Ringkasan Belajar">
+<x-layouts.buyer title="Dashboard Pembeli — Edunix" heading="Ringkasan Belajar">
     <div class="space-y-8">
         <x-ui.alert tone="info" title="Pratinjau Dashboard Pembeli (Data Demo)">
             Menampilkan data contoh untuk akun demo ({{ $profile['name'] }}). Integrasi enrollment, progres database, dan unduhan terproteksi akan aktif pada fase backend.

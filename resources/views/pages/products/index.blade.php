@@ -1,6 +1,6 @@
 <x-layouts.public
-    title="Katalog Produk Digital — Learnix"
-    description="Temukan ebook, template, spreadsheet, worksheet, dan bundle file siap pakai di Learnix."
+    title="Katalog Produk Digital — Edunix"
+    description="Temukan ebook, template, spreadsheet, worksheet, dan bundle file siap pakai di Edunix."
     :headerDark="false"
 >
     <section class="border-b border-border bg-surface py-10 sm:py-12">

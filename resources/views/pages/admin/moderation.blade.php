@@ -1,4 +1,4 @@
-<x-layouts.admin title="Moderasi Konten — Admin Learnix" heading="Moderasi Kelas &amp; Produk Digital">
+<x-layouts.admin title="Moderasi Konten — Admin Edunix" heading="Moderasi Kelas &amp; Produk Digital">
     <div
         x-data="{
             selectedItem: null,

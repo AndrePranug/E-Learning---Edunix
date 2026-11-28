@@ -4,7 +4,7 @@
 @endphp
 
 <x-layouts.public
-    :title="$product['title'] . ' — Learnix'"
+    :title="$product['title'] . ' — Edunix'"
     :description="$product['description']"
     :headerDark="false"
 >

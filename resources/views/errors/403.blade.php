@@ -1,4 +1,4 @@
-<x-layouts.public title="Akses Ditolak (403) — Learnix" :headerDark="false">
+<x-layouts.public title="Akses Ditolak (403) — Edunix" :headerDark="false">
     <section class="bg-warm py-20 sm:py-28">
         <div class="mx-auto max-w-xl px-4 text-center sm:px-6">
             <x-ui.badge tone="warning">403</x-ui.badge>

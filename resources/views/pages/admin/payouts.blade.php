@@ -1,4 +1,4 @@
-<x-layouts.admin title="Payout Mentor — Admin Learnix" heading="Administrasi Payout Mentor">
+<x-layouts.admin title="Payout Mentor — Admin Edunix" heading="Administrasi Payout Mentor">
     <div
         x-data="{
             selectedPayout: null,

@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Learnix — Platform E-Learning & Produk Digital',
+    'title' => 'Edunix — Platform E-Learning & Produk Digital',
     'description' => 'Belajar keterampilan praktis bersama mentor berpengalaman melalui kelas online, produk digital, dan kuis gratis.',
     'headerDark' => true,
 ])

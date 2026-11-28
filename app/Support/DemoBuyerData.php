@@ -12,7 +12,7 @@ final class DemoBuyerData
     {
         return [
             'name' => 'Bagus Santoso',
-            'email' => 'bagus.demo@learnix.test',
+            'email' => 'bagus.demo@Edunix.test',
             'initials' => 'BS',
             'role_label' => 'Pembeli (Akun Demo)',
         ];

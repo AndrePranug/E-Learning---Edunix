@@ -1,5 +1,5 @@
 <x-layouts.auth
-    title="Verifikasi Email — Learnix"
+    title="Verifikasi Email — Edunix"
     asideTitle="Konfirmasi Alamat Email Anda"
     asideSubtitle="Verifikasi email membantu menjaga keamanan akun serta memastikan notifikasi kelas dan bukti pembelian terkirim dengan benar."
 >

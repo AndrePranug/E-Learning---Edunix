@@ -1,4 +1,4 @@
-<x-layouts.buyer title="Produk Digital Saya — Dashboard Pembeli Learnix" heading="Produk Digital Saya">
+<x-layouts.buyer title="Produk Digital Saya — Dashboard Pembeli Edunix" heading="Produk Digital Saya">
     <div x-data="{ query: '', downloadNotice: '' }" class="space-y-6">
         <div class="rounded-2xl border border-border bg-surface p-4">
             <label for="buyer-prod-search" class="sr-only">Cari produk digital</label>

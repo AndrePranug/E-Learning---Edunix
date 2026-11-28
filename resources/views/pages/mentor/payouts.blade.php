@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Payout Mentor — Learnix" heading="Penarikan Dana (Payout)">
+<x-layouts.mentor title="Payout Mentor — Edunix" heading="Penarikan Dana (Payout)">
     <div
         x-data="{
             available: {{ $balances['available_balance'] }},

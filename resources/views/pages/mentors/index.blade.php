@@ -1,13 +1,13 @@
 <x-layouts.public
-    title="Direktori Mentor — Learnix"
-    description="Kenali mentor praktisi yang menyusun kelas dan produk digital di Learnix."
+    title="Direktori Mentor — Edunix"
+    description="Kenali mentor praktisi yang menyusun kelas dan produk digital di Edunix."
     :headerDark="false"
 >
     <section class="border-b border-border bg-surface py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <p class="text-xs font-semibold text-teal-700">Direktori Pengajar</p>
             <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
-                Mentor Praktisi Learnix
+                Mentor Praktisi Edunix
             </h1>
             <p class="mt-2.5 max-w-2xl text-base text-slate-600">
                 Profil contoh mentor (data demo) yang menerbitkan kelas dan produk digital terkurasi.

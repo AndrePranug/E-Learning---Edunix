@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Dashboard — Learnix',
+    'title' => 'Dashboard — Edunix',
     'roleLabel' => 'Pembeli',
     'heading' => null,
     'navItems' => [],
@@ -40,7 +40,7 @@
                             <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
                         </svg>
                     </span>
-                    <span class="font-bold tracking-tight">Learnix</span>
+                    <span class="font-bold tracking-tight">Edunix</span>
                 </a>
                 <div class="flex items-center gap-2">
                     <span class="rounded-md bg-white/10 px-2 py-0.5 text-xs font-medium text-teal-400">

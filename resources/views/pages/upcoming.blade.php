@@ -1,5 +1,5 @@
 <x-layouts.public
-    :title="$sectionTitle . ' — Learnix'"
+    :title="$sectionTitle . ' — Edunix'"
     :headerDark="false"
 >
     <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">

@@ -1,4 +1,4 @@
-<x-layouts.admin title="Admin Overview — Learnix" heading="Ringkasan Platform">
+<x-layouts.admin title="Admin Overview — Edunix" heading="Ringkasan Platform">
     <div class="space-y-8">
         <x-ui.alert tone="info" title="Panel Operasional Admin (Data Demo)">
             Seluruh metrik, antrean moderasi, dan permintaan payout di bawah ini adalah data demo UI-first.

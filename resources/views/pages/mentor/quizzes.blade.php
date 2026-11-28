@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Quiz Builder — Dashboard Mentor Learnix" heading="Quiz Builder">
+<x-layouts.mentor title="Quiz Builder — Dashboard Mentor Edunix" heading="Quiz Builder">
     <div
         x-data="{
             quizTitle: 'Kuis Evaluasi: Otorisasi & Policy Laravel',

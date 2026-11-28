@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Kelola Kelas — Dashboard Mentor Learnix" heading="Kelola Kelas">
+<x-layouts.mentor title="Kelola Kelas — Dashboard Mentor Edunix" heading="Kelola Kelas">
     <div x-data="{ query: '', statusFilter: 'all', deleteTarget: null, deleteNotice: '' }" class="space-y-6">
         <div class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex flex-1 flex-wrap items-center gap-3">

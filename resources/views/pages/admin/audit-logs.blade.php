@@ -1,4 +1,4 @@
-<x-layouts.admin title="Audit Log — Admin Learnix" heading="Audit Log Aktivitas">
+<x-layouts.admin title="Audit Log — Admin Edunix" heading="Audit Log Aktivitas">
     <div class="space-y-6">
         <div class="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">
             <table class="w-full text-left text-sm">

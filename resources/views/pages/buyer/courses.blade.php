@@ -1,4 +1,4 @@
-<x-layouts.buyer title="Kelas Saya — Dashboard Pembeli Learnix" heading="Kelas Saya">
+<x-layouts.buyer title="Kelas Saya — Dashboard Pembeli Edunix" heading="Kelas Saya">
     <div x-data="{ query: '', filter: 'all' }" class="space-y-6">
         <div class="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
             <div class="flex-1 max-w-md">

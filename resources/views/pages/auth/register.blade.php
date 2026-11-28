@@ -1,7 +1,7 @@
 <x-layouts.auth
-    title="Daftar Akun — Learnix"
+    title="Daftar Akun — Edunix"
     asideTitle="Mulai Belajar atau Terbitkan Materi Anda"
-    asideSubtitle="Satu akun Learnix memberi Anda akses untuk membeli kelas dan produk digital, serta mengajukan diri sebagai mentor."
+    asideSubtitle="Satu akun Edunix memberi Anda akses untuk membeli kelas dan produk digital, serta mengajukan diri sebagai mentor."
 >
     <div
         x-data="{
@@ -50,7 +50,7 @@
             }
         }"
     >
-        <h1 class="text-2xl font-bold tracking-tight text-ink">Buat Akun Learnix</h1>
+        <h1 class="text-2xl font-bold tracking-tight text-ink">Buat Akun Edunix</h1>
         <p class="mt-1.5 text-sm text-slate-600">
             Sudah punya akun?
             <a href="{{ route('login') }}" class="font-semibold text-teal-700 hover:underline">Masuk di sini</a>
@@ -183,7 +183,7 @@
                     <a href="{{ route('terms') }}" class="font-semibold text-ink hover:underline">Syarat &amp; Ketentuan</a>
                     serta
                     <a href="{{ route('privacy') }}" class="font-semibold text-ink hover:underline">Kebijakan Privasi</a>
-                    Learnix.
+                    Edunix.
                 </span>
             </label>
 

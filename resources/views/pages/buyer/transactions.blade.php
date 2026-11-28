@@ -1,4 +1,4 @@
-<x-layouts.buyer title="Riwayat Transaksi — Dashboard Pembeli Learnix" heading="Riwayat Transaksi">
+<x-layouts.buyer title="Riwayat Transaksi — Dashboard Pembeli Edunix" heading="Riwayat Transaksi">
     <div x-data="{ selectedOrder: null }" class="space-y-6">
         {{-- Desktop Table --}}
         <div class="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">

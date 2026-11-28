@@ -1,4 +1,4 @@
-# Frontend Components & Mock Data Documentation — Learnix
+# Frontend Components & Mock Data Documentation — Edunix
 
 Dokumen ini mendokumentasikan seluruh komponen Blade UI-first dan struktur data demo (`app/Support/Demo*Data.php`) sebagai acuan integrasi backend.
 

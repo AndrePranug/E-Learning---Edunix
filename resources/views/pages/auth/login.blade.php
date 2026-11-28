@@ -1,5 +1,5 @@
 <x-layouts.auth
-    title="Masuk — Learnix"
+    title="Masuk — Edunix"
     asideTitle="Lanjutkan Progres Belajar Anda"
     asideSubtitle="Masuk untuk mengakses kelas yang sudah dibeli, produk digital, dan riwayat evaluasi kuis Anda."
 >

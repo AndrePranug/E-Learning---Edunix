@@ -1,6 +1,6 @@
 <x-layouts.public
-    title="Tentang Learnix — Platform E-Learning & Produk Digital"
-    description="Mengenal visi, model pembelian satuan, dan ekosistem peran Pembeli, Mentor, serta Admin di Learnix."
+    title="Tentang Edunix — Platform E-Learning & Produk Digital"
+    description="Mengenal visi, model pembelian satuan, dan ekosistem peran Pembeli, Mentor, serta Admin di Edunix."
     :headerDark="false"
 >
     <section class="bg-navy-950 text-white py-14 sm:py-18">
@@ -10,7 +10,7 @@
                 Belajar Terarah dan Marketplace Produk Digital dalam Satu Ekosistem.
             </h1>
             <p class="mt-4 text-base leading-relaxed text-slate-300 sm:text-lg">
-                Learnix dibangun untuk menghubungkan pembelajar yang membutuhkan keterampilan praktis dengan mentor yang ingin menerbitkan kelas online dan produk digital secara transparan.
+                Edunix dibangun untuk menghubungkan pembelajar yang membutuhkan keterampilan praktis dengan mentor yang ingin menerbitkan kelas online dan produk digital secara transparan.
             </p>
         </div>
     </section>

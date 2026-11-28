@@ -1,11 +1,11 @@
 <x-layouts.public
-    title="Blog & Artikel Belajar — Learnix"
+    title="Blog & Artikel Belajar — Edunix"
     description="Artikel, panduan praktis, dan wawasan seputar belajar mandiri dan pembuatan produk digital."
     :headerDark="false"
 >
     <section class="border-b border-border bg-surface py-10 sm:py-12">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p class="text-xs font-semibold text-teal-700">Publikasi Learnix</p>
+            <p class="text-xs font-semibold text-teal-700">Publikasi Edunix</p>
             <h1 class="mt-1.5 text-2xl font-bold tracking-tight text-ink sm:text-4xl">
                 Blog &amp; Panduan Belajar
             </h1>

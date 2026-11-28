@@ -11,7 +11,7 @@ class HomepageTest extends TestCase
         $response = $this->get(route('home'));
 
         $response->assertStatus(200);
-        $response->assertSee('Learnix');
+        $response->assertSee('Edunix');
         $response->assertSee('Belajar Kapan Saja, Tingkatkan Keahlian Nyata.');
         $response->assertSee('Kelas Unggulan Pilihan');
         $response->assertSee('Produk Digital Siap Pakai');

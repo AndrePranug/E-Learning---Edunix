@@ -1,4 +1,4 @@
-<x-layouts.admin title="Order & Refund — Admin Learnix" heading="Manajemen Order &amp; Refund">
+<x-layouts.admin title="Order & Refund — Admin Edunix" heading="Manajemen Order &amp; Refund">
     <div x-data="{ query: '', detailOrder: null, refundOrder: null, refundNotice: '' }" class="space-y-6">
         <div class="rounded-2xl border border-border bg-surface p-5">
             <label for="admin-order-search" class="sr-only">Cari order</label>

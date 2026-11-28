@@ -1,5 +1,5 @@
 <x-layouts.auth
-    title="Atur Ulang Kata Sandi — Learnix"
+    title="Atur Ulang Kata Sandi — Edunix"
     asideTitle="Buat Kata Sandi Baru"
     asideSubtitle="Gunakan kombinasi kata sandi minimal 8 karakter yang belum pernah digunakan pada layanan lain."
 >

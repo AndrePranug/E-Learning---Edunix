@@ -1,5 +1,5 @@
 @props([
-    'title' => 'Admin Panel — Learnix',
+    'title' => 'Admin Panel — Edunix',
     'heading' => 'Ringkasan Platform',
 ])
 

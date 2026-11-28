@@ -1,5 +1,5 @@
 <x-layouts.public
-    :title="$article['title'] . ' — Blog Learnix'"
+    :title="$article['title'] . ' — Blog Edunix'"
     :description="$article['excerpt']"
     :headerDark="false"
 >

@@ -1,4 +1,4 @@
-<x-layouts.admin title="Kategori, Kuis & CMS — Admin Learnix" heading="Kategori, Kuis &amp; Konten CMS">
+<x-layouts.admin title="Kategori, Kuis & CMS — Admin Edunix" heading="Kategori, Kuis &amp; Konten CMS">
     <div x-data="{ tab: 'categories', newCat: '', quizDetail: null, notice: '' }" class="space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-surface p-4">
             <div class="flex flex-wrap gap-2" role="tablist">
@@ -95,7 +95,7 @@
                 </div>
                 <div>
                     <label for="cms-site" class="block text-xs font-semibold text-ink mb-1">Nama Platform</label>
-                    <input id="cms-site" type="text" value="Learnix" class="w-full rounded-[10px] border border-border bg-warm/50 px-3.5 py-2 text-sm text-ink">
+                    <input id="cms-site" type="text" value="Edunix" class="w-full rounded-[10px] border border-border bg-warm/50 px-3.5 py-2 text-sm text-ink">
                 </div>
             </div>
             <div class="flex flex-wrap gap-4 text-xs text-ink">

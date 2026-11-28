@@ -1,6 +1,6 @@
 <x-layouts.public
-    title="Katalog Kelas Online — Learnix"
-    description="Jelajahi katalog kelas online satuan dari mentor praktisi di Learnix."
+    title="Katalog Kelas Online — Edunix"
+    description="Jelajahi katalog kelas online satuan dari mentor praktisi di Edunix."
     :headerDark="false"
 >
     <section class="border-b border-border bg-surface py-10 sm:py-12">

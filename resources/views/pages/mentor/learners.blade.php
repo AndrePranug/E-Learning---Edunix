@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Peserta Kelas — Dashboard Mentor Learnix" heading="Peserta Kelas">
+<x-layouts.mentor title="Peserta Kelas — Dashboard Mentor Edunix" heading="Peserta Kelas">
     <div x-data="{ query: '', courseFilter: 'all', selectedLearner: null }" class="space-y-6">
         <div class="flex flex-col gap-3 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:justify-between">
             <input

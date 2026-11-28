@@ -1,4 +1,4 @@
-<x-layouts.buyer title="Profil & Akun — Dashboard Pembeli Learnix" heading="Profil & Pengaturan Akun">
+<x-layouts.buyer title="Profil & Akun — Dashboard Pembeli Edunix" heading="Profil & Pengaturan Akun">
     <div class="grid gap-6 lg:grid-cols-12">
         {{-- Profile Information --}}
         <div

@@ -1,5 +1,5 @@
 <x-layouts.public
-    title="Kuis Gratis Publik — Learnix"
+    title="Kuis Gratis Publik — Edunix"
     description="Uji pemahaman Anda melalui kuis gratis yang dapat diakses langsung tanpa wajib login."
     :headerDark="false"
 >

@@ -1,4 +1,4 @@
-<x-layouts.mentor title="Pendapatan & Komisi — Dashboard Mentor Learnix" heading="Pendapatan &amp; Buku Besar">
+<x-layouts.mentor title="Pendapatan & Komisi — Dashboard Mentor Edunix" heading="Pendapatan &amp; Buku Besar">
     <div x-data="{ selectedTx: null }" class="space-y-6">
         <x-ui.alert tone="info" title="Transparansi Komisi (Data Demo)">
             Setiap transaksi mencatat nilai penjualan kotor, potongan komisi platform ({{ $balances['default_commission_rate'] }}% default), dan pendapatan bersih mentor secara terpisah.

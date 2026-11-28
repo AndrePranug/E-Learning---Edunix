@@ -26,7 +26,7 @@ final class DemoAdminData
         return [
             [
                 'name' => 'Bagus Santoso',
-                'email' => 'bagus.demo@learnix.test',
+                'email' => 'bagus.demo@Edunix.test',
                 'role' => 'Pembeli',
                 'status' => 'Aktif',
                 'tone' => 'success',
@@ -34,7 +34,7 @@ final class DemoAdminData
             ],
             [
                 'name' => 'Raka Pratama',
-                'email' => 'raka.mentor@learnix.test',
+                'email' => 'raka.mentor@Edunix.test',
                 'role' => 'Mentor',
                 'status' => 'Aktif',
                 'tone' => 'success',
@@ -42,7 +42,7 @@ final class DemoAdminData
             ],
             [
                 'name' => 'Nadia Kusuma',
-                'email' => 'nadia.mentor@learnix.test',
+                'email' => 'nadia.mentor@Edunix.test',
                 'role' => 'Mentor',
                 'status' => 'Menunggu Persetujuan',
                 'tone' => 'warning',
@@ -50,7 +50,7 @@ final class DemoAdminData
             ],
             [
                 'name' => 'Akun Uji Nonaktif',
-                'email' => 'uji.nonaktif@learnix.test',
+                'email' => 'uji.nonaktif@Edunix.test',
                 'role' => 'Pembeli',
                 'status' => 'Suspended',
                 'tone' => 'error',

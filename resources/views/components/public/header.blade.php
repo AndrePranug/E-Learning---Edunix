@@ -25,7 +25,7 @@
                     <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
                 </svg>
             </span>
-            <span class="text-lg font-bold tracking-tight">Learnix</span>
+            <span class="text-lg font-bold tracking-tight">Edunix</span>
         </a>
 
         <nav aria-label="Navigasi utama" class="hidden items-center gap-1 lg:flex">

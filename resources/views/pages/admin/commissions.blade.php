@@ -1,4 +1,4 @@
-<x-layouts.admin title="Pengaturan Komisi — Admin Learnix" heading="Konfigurasi Komisi Platform">
+<x-layouts.admin title="Pengaturan Komisi — Admin Edunix" heading="Konfigurasi Komisi Platform">
     <div
         x-data="{
             defaultRate: {{ $defaultRate }},
