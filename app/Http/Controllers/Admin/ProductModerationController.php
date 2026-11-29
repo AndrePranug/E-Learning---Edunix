@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\ListingStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Notifications\ListingModerationNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -21,6 +22,8 @@ class ProductModerationController extends Controller
             'published_at' => $product->published_at ?? now(),
         ]);
 
+        $product->mentor?->notify(new ListingModerationNotification('Produk Digital', $product->title, 'approved'));
+
         return back()->with('status', 'Produk digital berhasil disetujui dan diterbitkan.');
     }
 
@@ -36,6 +39,13 @@ class ProductModerationController extends Controller
             'status' => ListingStatus::Rejected,
             'rejection_reason' => $validated['rejection_reason'],
         ]);
+
+        $product->mentor?->notify(new ListingModerationNotification(
+            'Produk Digital',
+            $product->title,
+            'rejected',
+            $validated['rejection_reason'],
+        ));
 
         return back()->with('status', 'Produk digital ditolak.');
     }

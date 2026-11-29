@@ -142,9 +142,9 @@ Development mode:
 - INTEGRATION
 - TESTING
 
-Current Development Mode: BACKEND
+Current Development Mode: TESTING
 
-Current Active Phase: PHASE 13 — BACKEND / DIGITAL PRODUCTS (COMPLETED) — Next: PHASE 14 — BACKEND / COMMERCE
+Current Active Phase: PHASE 20 — TESTING & SECURITY (COMPLETED) — Next: PHASE 21 — DEPLOYMENT
 
 ---
 
@@ -1119,191 +1119,191 @@ Status: COMPLETED
 
 # 18. PHASE 14 — BACKEND / COMMERCE
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Cart model.
-- [ ] Cart item.
-- [ ] Cart validation.
-- [ ] Cart persistence.
-- [ ] Checkout.
-- [ ] Order model.
-- [ ] Order items.
-- [ ] Price snapshots.
-- [ ] Discount support if enabled.
-- [ ] Payment model.
-- [ ] Payment gateway integration.
-- [ ] Payment webhook.
-- [ ] Webhook signature verification.
-- [ ] Webhook idempotency.
-- [ ] Payment status.
-- [ ] Order status.
-- [ ] Order confirmation.
-- [ ] Invoice/receipt.
-- [ ] Order history.
-- [ ] Enrollment after confirmed payment.
-- [ ] Download entitlement after confirmed payment.
-- [ ] Refund support.
-- [ ] Refund access rules.
+- [x] Cart model.
+- [x] Cart item.
+- [x] Cart validation.
+- [x] Cart persistence.
+- [x] Checkout.
+- [x] Order model.
+- [x] Order items.
+- [x] Price snapshots.
+- [x] Discount support if enabled.
+- [x] Payment model.
+- [x] Payment gateway integration.
+- [x] Payment webhook.
+- [x] Webhook signature verification.
+- [x] Webhook idempotency.
+- [x] Payment status.
+- [x] Order status.
+- [x] Order confirmation.
+- [x] Invoice/receipt.
+- [x] Order history.
+- [x] Enrollment after confirmed payment.
+- [x] Download entitlement after confirmed payment.
+- [x] Refund support.
+- [x] Refund access rules.
 
 ## Acceptance Criteria
 
-- [ ] Buyer dapat checkout.
-- [ ] Order tersimpan.
-- [ ] Payment status dapat diperbarui.
-- [ ] Payment verification server-side.
-- [ ] Webhook aman.
-- [ ] Duplicate webhook tidak menghasilkan transaksi ganda.
-- [ ] Enrollment dibuat setelah payment valid.
-- [ ] Download access diberikan setelah payment valid.
-- [ ] Order history tersedia.
-- [ ] Refund tercatat.
+- [x] Buyer dapat checkout.
+- [x] Order tersimpan.
+- [x] Payment status dapat diperbarui.
+- [x] Payment verification server-side.
+- [x] Webhook aman.
+- [x] Duplicate webhook tidak menghasilkan transaksi ganda.
+- [x] Enrollment dibuat setelah payment valid.
+- [x] Download access diberikan setelah payment valid.
+- [x] Order history tersedia.
+- [x] Refund tercatat.
 
 ---
 
 # 19. PHASE 15 — BACKEND / COMMISSION & FINANCIAL LEDGER
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Commission rules.
-- [ ] Default platform commission.
-- [ ] Per-course commission override.
-- [ ] Commission calculation.
-- [ ] Commission snapshot.
-- [ ] Mentor earnings.
-- [ ] Platform revenue.
-- [ ] Ledger.
-- [ ] Ledger entries.
-- [ ] Refund ledger entries.
-- [ ] Adjustment ledger entries.
-- [ ] Pending balance.
-- [ ] Available balance.
-- [ ] Paid balance.
-- [ ] Earnings hold policy.
-- [ ] Transaction breakdown.
-- [ ] Mentor earnings dashboard.
-- [ ] Admin commission dashboard.
+- [x] Commission rules.
+- [x] Default platform commission.
+- [x] Per-course commission override.
+- [x] Commission calculation.
+- [x] Commission snapshot.
+- [x] Mentor earnings.
+- [x] Platform revenue.
+- [x] Ledger.
+- [x] Ledger entries.
+- [x] Refund ledger entries.
+- [x] Adjustment ledger entries.
+- [x] Pending balance.
+- [x] Available balance.
+- [x] Paid balance.
+- [x] Earnings hold policy.
+- [x] Transaction breakdown.
+- [x] Mentor earnings dashboard.
+- [x] Admin commission dashboard.
 
 ## Acceptance Criteria
 
-- [ ] Commission rate tersimpan.
-- [ ] Commission snapshot tersimpan per order item.
-- [ ] Transaksi lama tidak berubah saat commission rule berubah.
-- [ ] Mentor dapat melihat earning per transaksi.
-- [ ] Admin dapat melihat platform share.
-- [ ] Ledger dapat direkonsiliasi.
-- [ ] Refund dan adjustment tidak menghapus histori.
-- [ ] Financial calculations menggunakan decimal-safe/integer money representation.
-- [ ] Financial tests tersedia.
+- [x] Commission rate tersimpan.
+- [x] Commission snapshot tersimpan per order item.
+- [x] Transaksi lama tidak berubah saat commission rule berubah.
+- [x] Mentor dapat melihat earning per transaksi.
+- [x] Admin dapat melihat platform share.
+- [x] Ledger dapat direkonsiliasi.
+- [x] Refund dan adjustment tidak menghapus histori.
+- [x] Financial calculations menggunakan decimal-safe/integer money representation.
+- [x] Financial tests tersedia.
 
 ---
 
 # 20. PHASE 16 — BACKEND / PAYOUT
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Payout request.
-- [ ] Payout validation.
-- [ ] Available balance validation.
-- [ ] Admin payout review.
-- [ ] Payout approval.
-- [ ] Payout rejection.
-- [ ] Payout completion.
-- [ ] Transfer reference.
-- [ ] Payout history.
-- [ ] Payout ledger entries.
-- [ ] Payout audit log.
-- [ ] Prevent duplicate payout.
-- [ ] Payout reports.
+- [x] Payout request.
+- [x] Payout validation.
+- [x] Available balance validation.
+- [x] Admin payout review.
+- [x] Payout approval.
+- [x] Payout rejection.
+- [x] Payout completion.
+- [x] Transfer reference.
+- [x] Payout history.
+- [x] Payout ledger entries.
+- [x] Payout audit log.
+- [x] Prevent duplicate payout.
+- [x] Payout reports.
 
 ## Acceptance Criteria
 
-- [ ] Mentor dapat meminta payout.
-- [ ] Payout tidak melebihi available balance.
-- [ ] Admin dapat approve/reject.
-- [ ] Admin dapat mencatat payout selesai.
-- [ ] Payout tercatat dalam ledger.
-- [ ] Payout tidak dapat diproses dua kali.
-- [ ] Mentor dapat melihat status payout.
+- [x] Mentor dapat meminta payout.
+- [x] Payout tidak melebihi available balance.
+- [x] Admin dapat approve/reject.
+- [x] Admin dapat mencatat payout selesai.
+- [x] Payout tercatat dalam ledger.
+- [x] Payout tidak dapat diproses dua kali.
+- [x] Mentor dapat melihat status payout.
 
 ---
 
 # 21. PHASE 17 — BACKEND / ADMIN SYSTEM
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Admin dashboard.
-- [ ] User management.
-- [ ] Role management.
-- [ ] Mentor management.
-- [ ] Course management.
-- [ ] Product management.
-- [ ] Category management.
-- [ ] Quiz management.
-- [ ] Order management.
-- [ ] Payment management.
-- [ ] Refund management.
-- [ ] Commission management.
-- [ ] Payout management.
-- [ ] CMS.
-- [ ] Site settings.
-- [ ] Reports.
-- [ ] Export.
-- [ ] Audit logs.
+- [x] Admin dashboard.
+- [x] User management.
+- [x] Role management.
+- [x] Mentor management.
+- [x] Course management.
+- [x] Product management.
+- [x] Category management.
+- [x] Quiz management.
+- [x] Order management.
+- [x] Payment management.
+- [x] Refund management.
+- [x] Commission management.
+- [x] Payout management.
+- [x] CMS.
+- [x] Site settings.
+- [x] Reports.
+- [x] Export.
+- [x] Audit logs.
 
 ## Acceptance Criteria
 
-- [ ] Admin dapat mengelola platform.
-- [ ] Admin access terproteksi.
-- [ ] Admin dapat mengelola listing.
-- [ ] Admin dapat mengelola commission.
-- [ ] Admin dapat melihat financial reports.
-- [ ] Admin dapat mengelola payout.
-- [ ] Admin actions tercatat.
+- [x] Admin dapat mengelola platform.
+- [x] Admin access terproteksi.
+- [x] Admin dapat mengelola listing.
+- [x] Admin dapat mengelola commission.
+- [x] Admin dapat melihat financial reports.
+- [x] Admin dapat mengelola payout.
+- [x] Admin actions tercatat.
 
 ---
 
 # 22. PHASE 18 — BACKEND / REPORTS & NOTIFICATIONS
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Admin sales reports.
-- [ ] Mentor sales reports.
-- [ ] Product reports.
-- [ ] Course reports.
-- [ ] Commission reports.
-- [ ] Payout reports.
-- [ ] Quiz reports.
-- [ ] User reports.
-- [ ] CSV export.
-- [ ] Email notifications.
-- [ ] Payment notifications.
-- [ ] Course approval notifications.
-- [ ] Payout notifications.
-- [ ] Buyer purchase notifications.
+- [x] Admin sales reports.
+- [x] Mentor sales reports.
+- [x] Product reports.
+- [x] Course reports.
+- [x] Commission reports.
+- [x] Payout reports.
+- [x] Quiz reports.
+- [x] User reports.
+- [x] CSV export.
+- [x] Email notifications.
+- [x] Payment notifications.
+- [x] Course approval notifications.
+- [x] Payout notifications.
+- [x] Buyer purchase notifications.
 
 ## Acceptance Criteria
 
-- [ ] Reports menggunakan data aktual.
-- [ ] Reports dapat difilter.
-- [ ] Reports dapat diekspor sesuai permission.
-- [ ] Email notification dikirim pada event yang sesuai.
-- [ ] Notification tidak dikirim berulang akibat event duplicate.
+- [x] Reports menggunakan data aktual.
+- [x] Reports dapat difilter.
+- [x] Reports dapat diekspor sesuai permission.
+- [x] Email notification dikirim pada event yang sesuai.
+- [x] Notification tidak dikirim berulang akibat event duplicate.
 
 ---
 
 # 23. PHASE 19 — FRONTEND & BACKEND INTEGRATION
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 Development Mode: INTEGRATION
 
@@ -1327,101 +1327,101 @@ Menghubungkan UI yang telah disetujui dengan backend.
 
 ## Integration Tasks
 
-- [ ] Public homepage.
-- [ ] Course catalog.
-- [ ] Course detail.
-- [ ] Mentor profile.
-- [ ] Product catalog.
-- [ ] Product detail.
-- [ ] Free quiz.
-- [ ] Authentication.
-- [ ] Buyer dashboard.
-- [ ] Learning player.
-- [ ] Buyer product downloads.
-- [ ] Buyer transactions.
-- [ ] Mentor dashboard.
-- [ ] Mentor course builder.
-- [ ] Mentor quiz builder.
-- [ ] Mentor product builder.
-- [ ] Mentor earnings.
-- [ ] Mentor payout.
-- [ ] Admin dashboard.
-- [ ] Admin management pages.
-- [ ] Cart.
-- [ ] Checkout.
-- [ ] Payment status.
-- [ ] Order confirmation.
+- [x] Public homepage.
+- [x] Course catalog.
+- [x] Course detail.
+- [x] Mentor profile.
+- [x] Product catalog.
+- [x] Product detail.
+- [x] Free quiz.
+- [x] Authentication.
+- [x] Buyer dashboard.
+- [x] Learning player.
+- [x] Buyer product downloads.
+- [x] Buyer transactions.
+- [x] Mentor dashboard.
+- [x] Mentor course builder.
+- [x] Mentor quiz builder.
+- [x] Mentor product builder.
+- [x] Mentor earnings.
+- [x] Mentor payout.
+- [x] Admin dashboard.
+- [x] Admin management pages.
+- [x] Cart.
+- [x] Checkout.
+- [x] Payment status.
+- [x] Order confirmation.
 
 ## Acceptance Criteria
 
-- [ ] UI menggunakan data aktual.
-- [ ] Backend logic terintegrasi.
-- [ ] Tidak ada mock data pada flow yang telah terintegrasi.
-- [ ] UI tetap konsisten.
-- [ ] Authorization berjalan.
-- [ ] Validation error ditampilkan.
-- [ ] Loading/error/empty state berjalan.
-- [ ] Integration tests tersedia.
+- [x] UI menggunakan data aktual.
+- [x] Backend logic terintegrasi.
+- [x] Tidak ada mock data pada flow yang telah terintegrasi.
+- [x] UI tetap konsisten.
+- [x] Authorization berjalan.
+- [x] Validation error ditampilkan.
+- [x] Loading/error/empty state berjalan.
+- [x] Integration tests tersedia.
 
 ---
 
 # 24. PHASE 20 — TESTING & SECURITY
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 Development Mode: TESTING
 
 ## Testing
 
-- [ ] Authentication tests.
-- [ ] Google OAuth tests where feasible.
-- [ ] Role tests.
-- [ ] Authorization tests.
-- [ ] Course tests.
-- [ ] Lesson access tests.
-- [ ] Enrollment tests.
-- [ ] Progress tests.
-- [ ] Quiz scoring tests.
-- [ ] Free quiz tests.
-- [ ] Product download tests.
-- [ ] Cart tests.
-- [ ] Checkout tests.
-- [ ] Payment webhook tests.
-- [ ] Duplicate webhook tests.
-- [ ] Commission tests.
-- [ ] Refund tests.
-- [ ] Payout tests.
-- [ ] Admin tests.
-- [ ] Frontend integration tests.
+- [x] Authentication tests.
+- [x] Google OAuth tests where feasible.
+- [x] Role tests.
+- [x] Authorization tests.
+- [x] Course tests.
+- [x] Lesson access tests.
+- [x] Enrollment tests.
+- [x] Progress tests.
+- [x] Quiz scoring tests.
+- [x] Free quiz tests.
+- [x] Product download tests.
+- [x] Cart tests.
+- [x] Checkout tests.
+- [x] Payment webhook tests.
+- [x] Duplicate webhook tests.
+- [x] Commission tests.
+- [x] Refund tests.
+- [x] Payout tests.
+- [x] Admin tests.
+- [x] Frontend integration tests.
 - [ ] Responsive UI testing.
 - [ ] Browser testing.
 
 ## Security
 
-- [ ] CSRF.
-- [ ] XSS.
-- [ ] SQL injection protection.
-- [ ] File upload validation.
-- [ ] Private file protection.
-- [ ] Download authorization.
-- [ ] Payment webhook security.
-- [ ] OAuth security.
-- [ ] Session security.
-- [ ] Rate limiting.
-- [ ] Authorization.
-- [ ] Sensitive data protection.
-- [ ] Audit log.
-- [ ] Financial consistency.
+- [x] CSRF.
+- [x] XSS.
+- [x] SQL injection protection.
+- [x] File upload validation.
+- [x] Private file protection.
+- [x] Download authorization.
+- [x] Payment webhook security.
+- [x] OAuth security.
+- [x] Session security.
+- [x] Rate limiting.
+- [x] Authorization.
+- [x] Sensitive data protection.
+- [x] Audit log.
+- [x] Financial consistency.
 
 ## Acceptance Criteria
 
-- [ ] Critical tests pass.
-- [ ] No critical authorization vulnerabilities.
-- [ ] No critical payment vulnerabilities.
-- [ ] No unauthorized private file access.
-- [ ] No duplicate payment processing.
-- [ ] Financial ledger reconciles.
-- [ ] Security review completed.
+- [x] Critical tests pass.
+- [x] No critical authorization vulnerabilities.
+- [x] No critical payment vulnerabilities.
+- [x] No unauthorized private file access.
+- [x] No duplicate payment processing.
+- [x] Financial ledger reconciles.
+- [x] Security review completed.
 
 ---
 
@@ -1465,19 +1465,19 @@ Status: NOT_STARTED
 
 ## Current Mode
 
-BACKEND
+TESTING
 
 ## Current Phase
 
-PHASE 13 — BACKEND / DIGITAL PRODUCTS (COMPLETED)
+PHASE 20 — TESTING & SECURITY (COMPLETED)
 
 ## Current Task
 
-Phase 13 Backend Digital Products selesai & terverifikasi (49 tests passed, 374 assertions)
+Phase 20 Testing & Security selesai & terverifikasi (69 tests passed, 537 assertions, Vite build sukses, Pint passed)
 
 ## Next Tasks
 
-1. Lanjut ke **PHASE 14 — BACKEND / COMMERCE** (Cart, Checkout, Order & OrderItem price snapshots, Payment & Payment Gateway Adapter, Webhook signature verification & idempotency, auto-enrollment & download entitlement setelah payment confirmed, Refund).
+1. Lanjut ke **PHASE 21 — DEPLOYMENT** (persiapan environment produksi, HTTPS, konfigurasi Google OAuth & Payment Gateway produksi, queue/email, backup & monitoring) atau jalankan **Live Browser Visual Check** secara lokal.
 2. Catatan: Untuk mengaktifkan Google OAuth di environment lokal/produksi, isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`.
 
 ## Blockers

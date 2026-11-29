@@ -1,10 +1,18 @@
 <?php
 
 use App\Http\Controllers\Account\ProfileController;
+use App\Http\Controllers\Admin\AuditLogController as AdminAuditLogController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
+use App\Http\Controllers\Admin\CmsController as AdminCmsController;
+use App\Http\Controllers\Admin\CommissionController as AdminCommissionController;
 use App\Http\Controllers\Admin\CourseModerationController as AdminCourseModerationController;
+use App\Http\Controllers\Admin\MentorManagementController as AdminMentorManagementController;
+use App\Http\Controllers\Admin\PayoutController as AdminPayoutController;
 use App\Http\Controllers\Admin\ProductModerationController as AdminProductModerationController;
 use App\Http\Controllers\Admin\QuizModerationController as AdminQuizModerationController;
+use App\Http\Controllers\Admin\RefundController as AdminRefundController;
+use App\Http\Controllers\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\Admin\UserManagementController as AdminUserManagementController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\EmailVerificationController;
@@ -16,10 +24,16 @@ use App\Http\Controllers\Buyer\LearningController as BuyerLearningController;
 use App\Http\Controllers\Buyer\ProductDownloadController as BuyerProductDownloadController;
 use App\Http\Controllers\BuyerDashboardController;
 use App\Http\Controllers\CartCheckoutController;
+use App\Http\Controllers\Commerce\CartController as CommerceCartController;
+use App\Http\Controllers\Commerce\CheckoutController as CommerceCheckoutController;
+use App\Http\Controllers\Commerce\PaymentWebhookController;
 use App\Http\Controllers\Mentor\CourseController as MentorCourseController;
 use App\Http\Controllers\Mentor\CourseCurriculumController as MentorCourseCurriculumController;
+use App\Http\Controllers\Mentor\EarningsController as MentorEarningsController;
+use App\Http\Controllers\Mentor\PayoutController as MentorPayoutController;
 use App\Http\Controllers\Mentor\ProductController as MentorProductController;
 use App\Http\Controllers\Mentor\QuizController as MentorQuizController;
+use App\Http\Controllers\Mentor\ReportController as MentorReportController;
 use App\Http\Controllers\MentorDashboardController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\QuizExecutionController;
@@ -123,7 +137,7 @@ Route::middleware(['auth', 'active'])->prefix('akun')->name('account.')->group(f
 | Phase 5 — Buyer Dashboard UI (UI-first with DemoBuyerData)
 |--------------------------------------------------------------------------
 */
-Route::prefix('dashboard')->name('buyer.')->group(function (): void {
+Route::middleware(['auth', 'active'])->prefix('dashboard')->name('buyer.')->group(function (): void {
     Route::get('/', [BuyerDashboardController::class, 'overview'])->name('overview');
     Route::get('/kelas', [BuyerDashboardController::class, 'courses'])->name('courses');
     Route::get('/belajar/{slug}', [BuyerDashboardController::class, 'player'])->name('player');
@@ -135,10 +149,10 @@ Route::prefix('dashboard')->name('buyer.')->group(function (): void {
 
 /*
 |--------------------------------------------------------------------------
-| Phase 6 — Mentor Dashboard UI (UI-first with DemoMentorData)
+| Phase 6 — Mentor Dashboard (Integrated with Backend & Role Middleware)
 |--------------------------------------------------------------------------
 */
-Route::prefix('mentor-dashboard')->name('mentor.')->group(function (): void {
+Route::middleware(['auth', 'active', 'role:mentor,admin'])->prefix('mentor-dashboard')->name('mentor.')->group(function (): void {
     Route::get('/', [MentorDashboardController::class, 'overview'])->name('overview');
     Route::get('/kelas', [MentorDashboardController::class, 'courses'])->name('courses');
     Route::get('/kelas/buat/{slug?}', [MentorDashboardController::class, 'courseBuilder'])->name('course-builder');
@@ -152,10 +166,10 @@ Route::prefix('mentor-dashboard')->name('mentor.')->group(function (): void {
 
 /*
 |--------------------------------------------------------------------------
-| Phase 7 — Admin Dashboard UI (UI-first with DemoAdminData)
+| Phase 7 — Admin Dashboard (Integrated with Backend & Role Middleware)
 |--------------------------------------------------------------------------
 */
-Route::prefix('admin')->name('admin.')->group(function (): void {
+Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admin.')->group(function (): void {
     Route::get('/', [AdminDashboardController::class, 'overview'])->name('overview');
     Route::get('/pengguna', [AdminDashboardController::class, 'users'])->name('users');
     Route::get('/moderasi', [AdminDashboardController::class, 'moderation'])->name('moderation');
@@ -185,7 +199,52 @@ Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admi
     Route::post('/produk/{product}/reject', [AdminProductModerationController::class, 'reject'])->name('products.reject');
     Route::post('/produk/{product}/unpublish', [AdminProductModerationController::class, 'unpublish'])->name('products.unpublish');
     Route::post('/produk/{product}/archive', [AdminProductModerationController::class, 'archive'])->name('products.archive');
+
+    Route::post('/pesanan/{order}/refund', [AdminRefundController::class, 'store'])->name('orders.refund');
+
+    Route::post('/komisi/default', [AdminCommissionController::class, 'updateDefault'])->name('commissions.default');
+    Route::post('/komisi/kelas/{course}', [AdminCommissionController::class, 'updateCourseOverride'])->name('commissions.course');
+    Route::get('/komisi/preview', [AdminCommissionController::class, 'preview'])->name('commissions.preview');
+
+    Route::post('/payout/{payout}/approve', [AdminPayoutController::class, 'approve'])->name('payouts.approve');
+    Route::post('/payout/{payout}/reject', [AdminPayoutController::class, 'reject'])->name('payouts.reject');
+    Route::post('/payout/{payout}/mark-paid', [AdminPayoutController::class, 'markPaid'])->name('payouts.mark-paid');
+
+    Route::get('/manage/overview', [AdminUserManagementController::class, 'overview'])->name('manage.overview');
+    Route::get('/manage/pengguna', [AdminUserManagementController::class, 'index'])->name('manage.users.index');
+    Route::post('/manage/pengguna/{user}/roles', [AdminUserManagementController::class, 'syncRoles'])->name('manage.users.roles');
+    Route::post('/manage/pengguna/{user}/suspend', [AdminUserManagementController::class, 'suspend'])->name('manage.users.suspend');
+    Route::post('/manage/pengguna/{user}/activate', [AdminUserManagementController::class, 'activate'])->name('manage.users.activate');
+
+    Route::post('/manage/mentor/{mentorProfile}/reject', [AdminMentorManagementController::class, 'reject'])->name('manage.mentors.reject');
+    Route::post('/manage/mentor/{mentorProfile}/suspend', [AdminMentorManagementController::class, 'suspend'])->name('manage.mentors.suspend');
+
+    Route::post('/manage/cms/settings', [AdminCmsController::class, 'updateSettings'])->name('manage.cms.settings');
+    Route::post('/manage/cms/pages', [AdminCmsController::class, 'storePage'])->name('manage.cms.pages.store');
+    Route::put('/manage/cms/sections/{key}', [AdminCmsController::class, 'updateHomepageSection'])->name('manage.cms.sections.update');
+    Route::post('/manage/cms/banners', [AdminCmsController::class, 'storeBanner'])->name('manage.cms.banners.store');
+
+    Route::get('/manage/audit-logs', [AdminAuditLogController::class, 'index'])->name('manage.audit-logs.index');
+
+    Route::get('/manage/laporan/penjualan', [AdminReportController::class, 'sales'])->name('manage.reports.sales');
+    Route::get('/manage/laporan/penjualan/export', [AdminReportController::class, 'exportSalesCsv'])->name('manage.reports.sales.export');
 });
+
+Route::prefix('commerce')->name('commerce.')->group(function (): void {
+    Route::post('/keranjang/tambah', [CommerceCartController::class, 'add'])->name('cart.add');
+    Route::delete('/keranjang/{cartItem}', [CommerceCartController::class, 'remove'])->name('cart.remove');
+
+    Route::middleware(['auth', 'active'])->group(function (): void {
+        Route::post('/checkout', [CommerceCheckoutController::class, 'store'])
+            ->middleware('throttle:20,1')
+            ->name('checkout.store');
+        Route::get('/pesanan/{order}', [CommerceCheckoutController::class, 'showOrder'])->name('orders.show');
+    });
+});
+
+Route::post('/webhooks/payment', [PaymentWebhookController::class, 'handle'])
+    ->middleware('throttle:60,1')
+    ->name('webhooks.payment');
 
 Route::middleware(['auth', 'active', 'role:mentor,admin'])->prefix('mentor-dashboard/manage')->name('mentor.manage.')->group(function (): void {
     Route::post('/kelas', [MentorCourseController::class, 'store'])->name('courses.store');
@@ -214,6 +273,14 @@ Route::middleware(['auth', 'active', 'role:mentor,admin'])->prefix('mentor-dashb
     Route::post('/produk/{product}/submit-review', [MentorProductController::class, 'submitForReview'])->name('products.submit');
     Route::post('/produk/{product}/files', [MentorProductController::class, 'storeFile'])->name('products.files.store');
     Route::delete('/produk/{product}/files/{file}', [MentorProductController::class, 'destroyFile'])->name('products.files.destroy');
+
+    Route::get('/pendapatan/summary', [MentorEarningsController::class, 'summary'])->name('earnings.summary');
+
+    Route::get('/payout', [MentorPayoutController::class, 'index'])->name('payouts.index');
+    Route::post('/payout', [MentorPayoutController::class, 'store'])->name('payouts.store');
+
+    Route::get('/laporan/penjualan', [MentorReportController::class, 'sales'])->name('reports.sales');
+    Route::get('/laporan/penjualan/export', [MentorReportController::class, 'exportSalesCsv'])->name('reports.sales.export');
 });
 
 Route::get('/produk-file/{product}/{file}/download', [BuyerProductDownloadController::class, 'download'])
@@ -221,8 +288,12 @@ Route::get('/produk-file/{product}/{file}/download', [BuyerProductDownloadContro
 
 Route::prefix('kuis-runner')->name('quiz-runner.')->group(function (): void {
     Route::get('/{quiz}', [QuizExecutionController::class, 'show'])->name('show');
-    Route::post('/{quiz}/start', [QuizExecutionController::class, 'start'])->name('start');
-    Route::post('/{quiz}/attempts/{attempt}/submit', [QuizExecutionController::class, 'submit'])->name('submit');
+    Route::post('/{quiz}/start', [QuizExecutionController::class, 'start'])
+        ->middleware('throttle:30,1')
+        ->name('start');
+    Route::post('/{quiz}/attempts/{attempt}/submit', [QuizExecutionController::class, 'submit'])
+        ->middleware('throttle:30,1')
+        ->name('submit');
 });
 
 Route::prefix('belajar-kelas')->name('learning.')->group(function (): void {

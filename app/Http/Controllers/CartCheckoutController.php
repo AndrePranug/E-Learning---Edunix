@@ -2,55 +2,68 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\DemoMarketplaceData;
+use App\Models\Course;
+use App\Models\Product;
+use App\Services\CartService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-/**
- * UI-first Cart & Checkout views controller.
- * No payment gateway or order persistence is executed in this phase.
- */
 class CartCheckoutController extends Controller
 {
-    private function demoCartItems(): array
-    {
-        $courses = DemoMarketplaceData::courses();
-        $products = DemoMarketplaceData::digitalProducts();
+    public function __construct(private readonly CartService $cartService) {}
 
-        return [
-            [
-                'id' => 'course-1',
-                'kind' => 'Kelas Online',
-                'title' => $courses[0]['title'],
-                'author' => $courses[0]['mentor'],
-                'price' => $courses[0]['discount_price'] ?? $courses[0]['price'],
-                'original_price' => $courses[0]['price'],
-                'image' => $courses[0]['image'],
-                'url' => route('courses.show', $courses[0]['slug']),
-            ],
-            [
-                'id' => 'product-1',
-                'kind' => 'Produk Digital',
-                'title' => $products[0]['title'],
-                'author' => $products[0]['creator'],
-                'price' => $products[0]['discount_price'] ?? $products[0]['price'],
-                'original_price' => $products[0]['price'],
-                'image' => $products[0]['image'],
-                'url' => route('products.show', $products[0]['slug']),
-            ],
-        ];
+    /**
+     * @return array<int, array<string, mixed>>
+     */
+    private function cartItemsForView(Request $request): array
+    {
+        $cart = $this->cartService->getOrCreateCart($request->user());
+        $cart->load('items.purchasable');
+        $items = [];
+
+        foreach ($cart->items as $cartItem) {
+            $purchasable = $cartItem->purchasable;
+            if ($purchasable instanceof Course) {
+                $purchasable->loadMissing('mentor.mentorProfile');
+                $items[] = [
+                    'id' => $cartItem->id,
+                    'kind' => 'Kelas Online',
+                    'title' => $purchasable->title,
+                    'author' => $purchasable->mentor?->mentorProfile?->display_name ?? $purchasable->mentor?->name ?? 'Mentor',
+                    'price' => $purchasable->effectivePrice(),
+                    'original_price' => $purchasable->price,
+                    'image' => $purchasable->thumbnail_path ?: 'images/course-dev.jpg',
+                    'url' => route('courses.show', $purchasable->slug),
+                ];
+            } elseif ($purchasable instanceof Product) {
+                $purchasable->loadMissing('mentor.mentorProfile');
+                $items[] = [
+                    'id' => $cartItem->id,
+                    'kind' => 'Produk Digital',
+                    'title' => $purchasable->title,
+                    'author' => $purchasable->mentor?->mentorProfile?->display_name ?? $purchasable->mentor?->name ?? 'Mentor',
+                    'price' => $purchasable->effectivePrice(),
+                    'original_price' => $purchasable->price,
+                    'image' => $purchasable->thumbnail_path ?: 'images/course-data.svg',
+                    'url' => route('products.show', $purchasable->slug),
+                ];
+            }
+        }
+
+        return $items;
     }
 
-    public function cart(): View
+    public function cart(Request $request): View
     {
         return view('pages.checkout.cart', [
-            'items' => $this->demoCartItems(),
+            'items' => $this->cartItemsForView($request),
         ]);
     }
 
-    public function checkout(): View
+    public function checkout(Request $request): View
     {
         return view('pages.checkout.index', [
-            'items' => $this->demoCartItems(),
+            'items' => $this->cartItemsForView($request),
         ]);
     }
 
@@ -58,10 +71,10 @@ class CartCheckoutController extends Controller
     {
         return view('pages.checkout.status', [
             'statusType' => 'pending',
-            'title' => 'Menunggu Pembayaran (UI Preview)',
+            'title' => 'Menunggu Pembayaran',
             'badge' => 'Pending Payment',
             'tone' => 'warning',
-            'message' => 'Halaman ini menampilkan status menunggu konfirmasi pembayaran. Pada fase backend, instruksi pembayaran berasal dari payment gateway terverifikasi.',
+            'message' => 'Pesanan Anda telah dibuat. Selesaikan pembayaran sesuai instruksi agar akses kelas dan produk digital langsung aktif.',
         ]);
     }
 
@@ -69,10 +82,10 @@ class CartCheckoutController extends Controller
     {
         return view('pages.checkout.status', [
             'statusType' => 'success',
-            'title' => 'Simulasi Halaman Pembayaran Berhasil (UI Preview)',
-            'badge' => 'UI Preview — Belum Transaksi Nyata',
+            'title' => 'Pembayaran Berhasil Dikonfirmasi',
+            'badge' => 'Lunas',
             'tone' => 'success',
-            'message' => 'Pratinjau tampilan setelah pembayaran terkonfirmasi oleh server. Pada fase backend, akses kelas dan produk digital otomatis dibuka di Dashboard Pembeli.',
+            'message' => 'Pembayaran Anda telah terkonfirmasi oleh server. Akses kelas dan produk digital otomatis dibuka di Dashboard Pembeli.',
         ]);
     }
 
@@ -80,10 +93,10 @@ class CartCheckoutController extends Controller
     {
         return view('pages.checkout.status', [
             'statusType' => 'failed',
-            'title' => 'Pembayaran Gagal atau Kedaluwarsa (UI Preview)',
+            'title' => 'Pembayaran Gagal atau Kedaluwarsa',
             'badge' => 'Payment Failed',
             'tone' => 'error',
-            'message' => 'Pratinjau tampilan ketika transaksi dibatalkan atau melewati batas waktu pembayaran.',
+            'message' => 'Transaksi dibatalkan atau melewati batas waktu pembayaran. Silakan coba kembali dari keranjang Anda.',
         ]);
     }
 }

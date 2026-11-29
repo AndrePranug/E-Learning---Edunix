@@ -2,20 +2,33 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Course;
+use App\Models\Product;
+use App\Models\Quiz;
+use App\Services\PublicCatalogService;
+use App\Services\UiViewDataMapper;
 use App\Support\DemoMarketplaceData;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PublicController extends Controller
 {
+    public function __construct(
+        private readonly PublicCatalogService $catalogService,
+        private readonly UiViewDataMapper $mapper,
+    ) {}
+
     public function home(): View
     {
+        $homepage = $this->catalogService->homepageData();
+        $quizzes = Quiz::query()->publishedPublic()->with(['category', 'questions.options'])->limit(3)->get();
+
         return view('pages.home', [
-            'categories' => DemoMarketplaceData::categories(),
-            'courses' => DemoMarketplaceData::courses(),
-            'digitalProducts' => DemoMarketplaceData::digitalProducts(),
-            'mentors' => DemoMarketplaceData::mentors(),
-            'freeQuizzes' => DemoMarketplaceData::freeQuizzes(),
+            'categories' => $homepage['categories']->map(fn ($c) => $this->mapper->mapCategory($c))->all(),
+            'courses' => $homepage['featured_courses']->map(fn ($c) => $this->mapper->mapCourse($c))->all(),
+            'digitalProducts' => $homepage['featured_products']->map(fn ($p) => $this->mapper->mapProduct($p))->all(),
+            'mentors' => $homepage['mentors']->map(fn ($m) => $this->mapper->mapMentor($m))->all(),
+            'freeQuizzes' => $quizzes->map(fn ($q) => $this->mapper->mapQuiz($q))->all(),
             'learnerStories' => DemoMarketplaceData::learnerStories(),
             'faqs' => DemoMarketplaceData::faqs(),
         ]);
@@ -23,196 +36,137 @@ class PublicController extends Controller
 
     public function coursesIndex(Request $request): View
     {
-        $q = trim($request->string('q')->toString());
-        $category = $request->string('kategori')->toString();
-        $level = $request->string('level')->toString();
-        $priceFilter = $request->string('harga')->toString();
-        $sort = $request->string('urutkan')->toString() ?: 'terbaru';
+        $filters = [
+            'q' => trim($request->string('q')->toString()),
+            'kategori' => $request->string('kategori')->toString(),
+            'level' => $request->string('level')->toString(),
+            'harga' => $request->string('harga')->toString(),
+            'urutkan' => $request->string('urutkan')->toString() ?: 'terbaru',
+        ];
 
-        $courses = collect(DemoMarketplaceData::courses())
-            ->when($q !== '', function ($collection) use ($q) {
-                $needle = mb_strtolower($q);
-                return $collection->filter(fn (array $course) =>
-                    str_contains(mb_strtolower($course['title']), $needle)
-                    || str_contains(mb_strtolower($course['mentor']), $needle)
-                    || str_contains(mb_strtolower($course['category']), $needle)
-                );
-            })
-            ->when($category !== '', fn ($c) => $c->where('category_slug', $category))
-            ->when($level !== '', fn ($c) => $c->where('level', $level))
-            ->when($priceFilter === 'diskon', fn ($c) => $c->filter(fn (array $course) => ! empty($course['discount_price'])))
-            ->when($priceFilter === 'hemat', fn ($c) => $c->filter(fn (array $course) => ($course['discount_price'] ?? $course['price']) <= 250000));
-
-        $courses = match ($sort) {
-            'harga-terendah' => $courses->sortBy(fn (array $c) => $c['discount_price'] ?? $c['price']),
-            'harga-tertinggi' => $courses->sortByDesc(fn (array $c) => $c['discount_price'] ?? $c['price']),
-            'rating' => $courses->sortByDesc('rating'),
-            default => $courses,
-        };
-
-        $perPage = 6;
-        $total = $courses->count();
-        $totalPages = max(1, (int) ceil($total / $perPage));
-        $currentPage = max(1, min($totalPages, (int) $request->integer('page', 1)));
-        $paginatedCourses = $courses->values()->forPage($currentPage, $perPage)->all();
+        $paginator = $this->catalogService->paginatePublishedCourses($filters, perPage: 6);
 
         return view('pages.courses.index', [
-            'courses' => $paginatedCourses,
-            'totalCourses' => $total,
-            'currentPage' => $currentPage,
-            'totalPages' => $totalPages,
-            'categories' => DemoMarketplaceData::categories(),
-            'filters' => [
-                'q' => $q,
-                'kategori' => $category,
-                'level' => $level,
-                'harga' => $priceFilter,
-                'urutkan' => $sort,
-            ],
+            'courses' => $paginator->getCollection()->map(fn ($c) => $this->mapper->mapCourse($c))->all(),
+            'totalCourses' => $paginator->total(),
+            'currentPage' => $paginator->currentPage(),
+            'totalPages' => max(1, $paginator->lastPage()),
+            'categories' => $this->catalogService->activeCategories()->map(fn ($c) => $this->mapper->mapCategory($c))->all(),
+            'filters' => $filters,
         ]);
     }
 
     public function coursesShow(string $slug): View
     {
-        $allCourses = collect(DemoMarketplaceData::courses());
-        $course = $allCourses->firstWhere('slug', $slug);
+        $courseModel = $this->catalogService->findPublishedCourseBySlug($slug);
+        abort_if($courseModel === null, 404);
 
-        abort_if(! $course, 404);
-
-        $mentor = collect(DemoMarketplaceData::mentors())->firstWhere('slug', $course['mentor_slug']);
-        $relatedCourses = $allCourses
-            ->where('slug', '!=', $slug)
-            ->take(3)
-            ->values()
-            ->all();
+        $mentorModel = $courseModel->mentor?->mentorProfile;
+        $relatedModels = Course::query()
+            ->published()
+            ->where('id', '!=', $courseModel->id)
+            ->with(['category', 'mentor.mentorProfile'])
+            ->limit(3)
+            ->get();
 
         return view('pages.courses.show', [
-            'course' => $course,
-            'mentor' => $mentor,
-            'relatedCourses' => $relatedCourses,
+            'course' => $this->mapper->mapCourse($courseModel),
+            'mentor' => $mentorModel !== null ? $this->mapper->mapMentor($mentorModel) : null,
+            'relatedCourses' => $relatedModels->map(fn ($c) => $this->mapper->mapCourse($c))->all(),
         ]);
     }
 
     public function mentorsIndex(Request $request): View
     {
         $q = trim($request->string('q')->toString());
-
-        $mentors = collect(DemoMarketplaceData::mentors())
-            ->when($q !== '', function ($collection) use ($q) {
-                $needle = mb_strtolower($q);
-                return $collection->filter(fn (array $mentor) =>
-                    str_contains(mb_strtolower($mentor['name']), $needle)
-                    || str_contains(mb_strtolower($mentor['expertise']), $needle)
-                    || str_contains(mb_strtolower($mentor['bio']), $needle)
-                );
-            })
-            ->values()
-            ->all();
+        $mentors = $this->catalogService->approvedMentors($q);
 
         return view('pages.mentors.index', [
-            'mentors' => $mentors,
+            'mentors' => $mentors->map(fn ($m) => $this->mapper->mapMentor($m))->all(),
             'q' => $q,
         ]);
     }
 
     public function mentorsShow(string $slug): View
     {
-        $mentor = collect(DemoMarketplaceData::mentors())->firstWhere('slug', $slug);
-
-        abort_if(! $mentor, 404);
-
-        $courses = collect(DemoMarketplaceData::courses())
-            ->where('mentor_slug', $slug)
-            ->values()
-            ->all();
-
-        $products = collect(DemoMarketplaceData::digitalProducts())
-            ->where('creator_slug', $slug)
-            ->values()
-            ->all();
+        $mentorModel = $this->catalogService->findApprovedMentorBySlug($slug);
+        abort_if($mentorModel === null, 404);
 
         return view('pages.mentors.show', [
-            'mentor' => $mentor,
-            'courses' => $courses,
-            'products' => $products,
+            'mentor' => $this->mapper->mapMentor($mentorModel),
+            'courses' => $mentorModel->courses->map(fn ($c) => $this->mapper->mapCourse($c))->all(),
+            'products' => $mentorModel->products->map(fn ($p) => $this->mapper->mapProduct($p))->all(),
         ]);
     }
 
     public function productsIndex(Request $request): View
     {
-        $q = trim($request->string('q')->toString());
-        $type = $request->string('tipe')->toString();
-        $sort = $request->string('urutkan')->toString() ?: 'terbaru';
+        $filters = [
+            'q' => trim($request->string('q')->toString()),
+            'tipe' => $request->string('tipe')->toString(),
+            'urutkan' => $request->string('urutkan')->toString() ?: 'terbaru',
+        ];
 
-        $products = collect(DemoMarketplaceData::digitalProducts())
-            ->when($q !== '', function ($collection) use ($q) {
-                $needle = mb_strtolower($q);
-                return $collection->filter(fn (array $product) =>
-                    str_contains(mb_strtolower($product['title']), $needle)
-                    || str_contains(mb_strtolower($product['creator']), $needle)
-                    || str_contains(mb_strtolower($product['type']), $needle)
-                );
-            })
-            ->when($type !== '', fn ($c) => $c->where('type_slug', $type));
-
-        $products = match ($sort) {
-            'harga-terendah' => $products->sortBy(fn (array $p) => $p['discount_price'] ?? $p['price']),
-            'harga-tertinggi' => $products->sortByDesc(fn (array $p) => $p['discount_price'] ?? $p['price']),
-            default => $products,
-        };
+        $paginator = $this->catalogService->paginatePublishedProducts($filters, perPage: 12);
 
         return view('pages.products.index', [
-            'products' => $products->values()->all(),
-            'filters' => [
-                'q' => $q,
-                'tipe' => $type,
-                'urutkan' => $sort,
-            ],
+            'products' => $paginator->getCollection()->map(fn ($p) => $this->mapper->mapProduct($p))->all(),
+            'filters' => $filters,
         ]);
     }
 
     public function productsShow(string $slug): View
     {
-        $allProducts = collect(DemoMarketplaceData::digitalProducts());
-        $product = $allProducts->firstWhere('slug', $slug);
+        $productModel = $this->catalogService->findPublishedProductBySlug($slug);
+        abort_if($productModel === null, 404);
 
-        abort_if(! $product, 404);
-
-        $relatedProducts = $allProducts
-            ->where('slug', '!=', $slug)
-            ->take(3)
-            ->values()
-            ->all();
+        $relatedModels = Product::query()
+            ->published()
+            ->where('id', '!=', $productModel->id)
+            ->with(['category', 'mentor.mentorProfile'])
+            ->limit(3)
+            ->get();
 
         return view('pages.products.show', [
-            'product' => $product,
-            'relatedProducts' => $relatedProducts,
+            'product' => $this->mapper->mapProduct($productModel),
+            'relatedProducts' => $relatedModels->map(fn ($p) => $this->mapper->mapProduct($p))->all(),
         ]);
     }
 
     public function quizzesIndex(Request $request): View
     {
         $difficulty = $request->string('level')->toString();
+        $difficultyEnumValue = match (mb_strtolower($difficulty)) {
+            'pemula' => 'beginner',
+            'menengah' => 'intermediate',
+            'lanjutan' => 'advanced',
+            default => $difficulty,
+        };
 
-        $quizzes = collect(DemoMarketplaceData::freeQuizzes())
-            ->when($difficulty !== '', fn ($c) => $c->where('difficulty', $difficulty))
-            ->values()
-            ->all();
+        $quizzes = Quiz::query()
+            ->publishedPublic()
+            ->with(['category', 'questions.options'])
+            ->when($difficultyEnumValue !== '', fn ($q) => $q->where('difficulty', $difficultyEnumValue))
+            ->get();
 
         return view('pages.quizzes.index', [
-            'quizzes' => $quizzes,
+            'quizzes' => $quizzes->map(fn ($q) => $this->mapper->mapQuiz($q))->all(),
             'difficulty' => $difficulty,
         ]);
     }
 
     public function quizzesShow(string $slug): View
     {
-        $quiz = collect(DemoMarketplaceData::freeQuizzes())->firstWhere('slug', $slug);
+        $quizModel = Quiz::query()
+            ->publishedPublic()
+            ->with(['category', 'questions.options'])
+            ->where('slug', $slug)
+            ->first();
 
-        abort_if(! $quiz, 404);
+        abort_if($quizModel === null, 404);
 
         return view('pages.quizzes.show', [
-            'quiz' => $quiz,
+            'quiz' => $this->mapper->mapQuiz($quizModel),
         ]);
     }
 
@@ -268,7 +222,7 @@ class PublicController extends Controller
     {
         return view('pages.static.legal', [
             'title' => 'Syarat & Ketentuan',
-            'updatedLabel' => 'Dokumen UI-first (Draft)',
+            'updatedLabel' => 'Berlaku per November 2026',
             'sections' => [
                 [
                     'heading' => '1. Model Pembelian Satuan',
@@ -290,11 +244,11 @@ class PublicController extends Controller
     {
         return view('pages.static.legal', [
             'title' => 'Kebijakan Privasi',
-            'updatedLabel' => 'Dokumen UI-first (Draft)',
+            'updatedLabel' => 'Berlaku per November 2026',
             'sections' => [
                 [
                     'heading' => '1. Data yang Dikumpulkan',
-                    'body' => 'Ketika sistem autentikasi dan transaksi aktif pada fase backend, platform hanya mengumpulkan informasi yang diperlukan untuk akses akun, pencatatan progres belajar, dan verifikasi pembelian.',
+                    'body' => 'Platform hanya mengumpulkan informasi yang diperlukan untuk akses akun, pencatatan progres belajar, dan verifikasi pembelian.',
                 ],
                 [
                     'heading' => '2. Keamanan File & Transaksi',

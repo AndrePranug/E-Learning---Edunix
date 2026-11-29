@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\ListingStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Notifications\ListingModerationNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -21,6 +22,8 @@ class CourseModerationController extends Controller
             'published_at' => $course->published_at ?? now(),
         ]);
 
+        $course->mentor?->notify(new ListingModerationNotification('Kelas', $course->title, 'approved'));
+
         return back()->with('status', 'Kelas berhasil disetujui dan diterbitkan.');
     }
 
@@ -36,6 +39,13 @@ class CourseModerationController extends Controller
             'status' => ListingStatus::Rejected,
             'rejection_reason' => $validated['rejection_reason'],
         ]);
+
+        $course->mentor?->notify(new ListingModerationNotification(
+            'Kelas',
+            $course->title,
+            'rejected',
+            $validated['rejection_reason'],
+        ));
 
         return back()->with('status', 'Kelas ditolak dengan alasan peninjauan.');
     }

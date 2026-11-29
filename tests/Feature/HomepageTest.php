@@ -2,10 +2,21 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\MarketplaceSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class HomepageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->seed(MarketplaceSeeder::class);
+    }
+
     public function test_public_homepage_renders_successfully(): void
     {
         $response = $this->get(route('home'));

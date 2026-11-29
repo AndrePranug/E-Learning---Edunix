@@ -41,4 +41,8 @@ return [
         'redirect' => env('GOOGLE_REDIRECT_URI', '/auth/google/callback'),
     ],
 
+    'payment_gateway' => [
+        'webhook_secret' => env('PAYMENT_WEBHOOK_SECRET', 'edunix-webhook-secret'),
+    ],
+
 ];
