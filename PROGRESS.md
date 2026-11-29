@@ -142,15 +142,15 @@ Development mode:
 - INTEGRATION
 - TESTING
 
-Current Development Mode: FRONTEND
+Current Development Mode: BACKEND
 
-Current Active Phase: PHASE 8 (DESIGN.md: UI Review) — REVIEW
+Current Active Phase: PHASE 10 — BACKEND / COURSE MANAGEMENT (COMPLETED) — Next: PHASE 11 — BACKEND / LEARNING SYSTEM
 
 ---
 
 # 4. PHASE 0 — PROJECT FOUNDATION
 
-Status: REVIEW
+Status: COMPLETED
 
 Development Mode: FOUNDATION
 
@@ -162,14 +162,14 @@ Menyiapkan struktur proyek, dependencies, environment, dan dasar development.
 
 - [x] Setup Laravel 13.
 - [x] Setup PHP environment.
-- [ ] Setup MySQL.
+- [x] Setup MySQL.
 - [x] Setup Tailwind CSS.
 - [x] Setup Blade.
 - [x] Setup Alpine.js.
-- [ ] Setup Git repository.
+- [x] Setup Git repository.
 - [x] Setup project folder structure.
 - [x] Setup environment variables.
-- [ ] Setup database connection.
+- [x] Setup database connection.
 - [x] Setup basic routing.
 - [x] Setup shared Blade layouts.
 - [x] Setup base CSS.
@@ -180,7 +180,7 @@ Menyiapkan struktur proyek, dependencies, environment, dan dasar development.
 ## Acceptance Criteria
 
 - [x] Laravel berjalan dengan baik.
-- [ ] MySQL terhubung.
+- [x] MySQL terhubung.
 - [x] Tailwind CSS berjalan.
 - [x] Blade rendering berjalan.
 - [x] Alpine.js berjalan.
@@ -901,7 +901,7 @@ Setelah fase ini selesai:
 
 # 12. PHASE 8 — BACKEND / FOUNDATION
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 Development Mode: BACKEND
 
@@ -911,107 +911,107 @@ Mengimplementasikan backend foundation.
 
 ## Tasks
 
-- [ ] Database schema planning.
-- [ ] Database migrations.
-- [ ] User model.
-- [ ] Role and permission system.
-- [ ] Admin role.
-- [ ] Mentor role.
-- [ ] Buyer role.
-- [ ] Authentication.
-- [ ] Registration.
-- [ ] Login.
-- [ ] Logout.
-- [ ] Password reset.
-- [ ] Email verification.
-- [ ] Google OAuth.
-- [ ] User profile.
-- [ ] Mentor profile.
-- [ ] Middleware.
-- [ ] Policies.
-- [ ] Authorization tests.
+- [x] Database schema planning.
+- [x] Database migrations.
+- [x] User model.
+- [x] Role and permission system.
+- [x] Admin role.
+- [x] Mentor role.
+- [x] Buyer role.
+- [x] Authentication.
+- [x] Registration.
+- [x] Login.
+- [x] Logout.
+- [x] Password reset.
+- [x] Email verification.
+- [x] Google OAuth.
+- [x] User profile.
+- [x] Mentor profile.
+- [x] Middleware.
+- [x] Policies.
+- [x] Authorization tests.
 
 ## Acceptance Criteria
 
-- [ ] Authentication berjalan.
-- [ ] Google OAuth berjalan.
-- [ ] Role system berjalan.
-- [ ] Authorization enforced server-side.
-- [ ] User data tersimpan di MySQL.
-- [ ] Tests authentication dan authorization tersedia.
+- [x] Authentication berjalan.
+- [x] Google OAuth berjalan.
+- [x] Role system berjalan.
+- [x] Authorization enforced server-side.
+- [x] User data tersimpan di MySQL.
+- [x] Tests authentication dan authorization tersedia.
 
 ---
 
 # 13. PHASE 9 — BACKEND / PUBLIC CATALOG
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 Development Mode: BACKEND
 
 ## Tasks
 
-- [ ] Category CRUD.
-- [ ] Course model.
-- [ ] Course CRUD.
-- [ ] Course slug.
-- [ ] Course search.
-- [ ] Course filters.
-- [ ] Course sorting.
-- [ ] Course pagination.
-- [ ] Course detail.
-- [ ] Mentor public profile.
-- [ ] Published course visibility.
-- [ ] Product model.
-- [ ] Product CRUD.
-- [ ] Product search.
-- [ ] Product filter.
-- [ ] Product detail.
-- [ ] Published product visibility.
-- [ ] CMS data.
-- [ ] Homepage data.
+- [x] Category CRUD.
+- [x] Course model.
+- [x] Course CRUD.
+- [x] Course slug.
+- [x] Course search.
+- [x] Course filters.
+- [x] Course sorting.
+- [x] Course pagination.
+- [x] Course detail.
+- [x] Mentor public profile.
+- [x] Published course visibility.
+- [x] Product model.
+- [x] Product CRUD.
+- [x] Product search.
+- [x] Product filter.
+- [x] Product detail.
+- [x] Published product visibility.
+- [x] CMS data.
+- [x] Homepage data.
 
 ## Acceptance Criteria
 
-- [ ] Catalog menggunakan data MySQL.
-- [ ] Search/filter berjalan.
-- [ ] Hanya published listing tampil.
-- [ ] Mentor profile terhubung dengan course.
-- [ ] Homepage menggunakan data backend.
+- [x] Catalog menggunakan data MySQL.
+- [x] Search/filter berjalan.
+- [x] Hanya published listing tampil.
+- [x] Mentor profile terhubung dengan course.
+- [x] Homepage menggunakan data backend.
 
 ---
 
 # 14. PHASE 10 — BACKEND / COURSE MANAGEMENT
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Course creation.
-- [ ] Course editing.
-- [ ] Course status management.
-- [ ] Course approval workflow.
-- [ ] Course rejection workflow.
-- [ ] Course section CRUD.
-- [ ] Lesson CRUD.
-- [ ] Lesson ordering.
-- [ ] Video lesson.
-- [ ] Text lesson.
-- [ ] Lesson resources.
-- [ ] Preview lesson.
-- [ ] Course pricing.
-- [ ] Course validation.
-- [ ] Course ownership policies.
-- [ ] Course moderation by admin.
+- [x] Course creation.
+- [x] Course editing.
+- [x] Course status management.
+- [x] Course approval workflow.
+- [x] Course rejection workflow.
+- [x] Course section CRUD.
+- [x] Lesson CRUD.
+- [x] Lesson ordering.
+- [x] Video lesson.
+- [x] Text lesson.
+- [x] Lesson resources.
+- [x] Preview lesson.
+- [x] Course pricing.
+- [x] Course validation.
+- [x] Course ownership policies.
+- [x] Course moderation by admin.
 
 ## Acceptance Criteria
 
-- [ ] Mentor dapat mengelola kelasnya.
-- [ ] Mentor tidak dapat mengubah kelas mentor lain.
-- [ ] Admin dapat melakukan moderasi.
-- [ ] Course approval workflow berjalan.
-- [ ] Section dan lesson tersimpan di MySQL.
-- [ ] Lesson dapat diurutkan.
-- [ ] Video/text lesson dapat dikelola.
+- [x] Mentor dapat mengelola kelasnya.
+- [x] Mentor tidak dapat mengubah kelas mentor lain.
+- [x] Admin dapat melakukan moderasi.
+- [x] Course approval workflow berjalan.
+- [x] Section dan lesson tersimpan di MySQL.
+- [x] Lesson dapat diurutkan.
+- [x] Video/text lesson dapat dikelola.
 
 ---
 
@@ -1465,28 +1465,28 @@ Status: NOT_STARTED
 
 ## Current Mode
 
-FRONTEND
+BACKEND
 
 ## Current Phase
 
-PHASE 8 (UI Review & Integration Readiness) — REVIEW
+PHASE 10 — BACKEND / COURSE MANAGEMENT (COMPLETED)
 
 ## Current Task
 
-UI-First Phase 1–8 Complete (Pending Live Browser Visual Check)
+Phase 10 Backend Course Management selesai & terverifikasi (39 tests passed, 306 assertions)
 
 ## Next Tasks
 
-1. Optional: Enable Chrome remote debugging (`chrome://inspect/#remote-debugging`) or open locally via `php artisan serve` / Laragon to visually inspect breakpoints (360px, 430px, 768px, 1280px, 1440px).
-2. Proceed to Backend Integration Phase (MySQL schema, Authentication & Google OAuth, Course/Product models, Order/Payment, Commission & Payouts).
+1. Lanjut ke **PHASE 11 — BACKEND / LEARNING SYSTEM** (Enrollment, LessonProgress, Learning access authorization, Video/Text/Resource access, Resume learning, Course progress calculation).
+2. Catatan: Untuk mengaktifkan Google OAuth di environment lokal/produksi, isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`.
 
 ## Blockers
 
-- Live Chrome DevTools browser inspection skipped (`DevToolsActivePort` not found at `C:\Users\user\AppData\Local\Google\Chrome\User Data\DevToolsActivePort`).
+- Live Chrome DevTools browser inspection (UI Review opsional) belum dijalankan (`DevToolsActivePort` tidak ditemukan), dapat dilakukan kapan saja saat ingin review visual.
 
 ## Last Updated
 
-2026-11-28
+2026-11-29
 
 ---
 
