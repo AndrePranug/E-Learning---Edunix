@@ -84,6 +84,22 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(Product::class, 'mentor_id');
     }
 
+    /**
+     * @return HasMany<Enrollment, $this>
+     */
+    public function enrollments(): HasMany
+    {
+        return $this->hasMany(Enrollment::class);
+    }
+
+    /**
+     * @return HasMany<DownloadEntitlement, $this>
+     */
+    public function downloadEntitlements(): HasMany
+    {
+        return $this->hasMany(DownloadEntitlement::class);
+    }
+
     public function hasRole(string|RoleName $role): bool
     {
         $roleName = $role instanceof RoleName ? $role->value : $role;

@@ -144,7 +144,7 @@ Development mode:
 
 Current Development Mode: BACKEND
 
-Current Active Phase: PHASE 10 — BACKEND / COURSE MANAGEMENT (COMPLETED) — Next: PHASE 11 — BACKEND / LEARNING SYSTEM
+Current Active Phase: PHASE 13 — BACKEND / DIGITAL PRODUCTS (COMPLETED) — Next: PHASE 14 — BACKEND / COMMERCE
 
 ---
 
@@ -1017,103 +1017,103 @@ Status: COMPLETED
 
 # 15. PHASE 11 — BACKEND / LEARNING SYSTEM
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Enrollment model.
-- [ ] Enrollment creation.
-- [ ] Enrollment authorization.
-- [ ] Lesson access authorization.
-- [ ] Video access.
-- [ ] Text lesson access.
-- [ ] Resource access.
-- [ ] Lesson progress.
-- [ ] Course progress.
-- [ ] Resume learning.
-- [ ] Lesson completion.
-- [ ] Course expiry rules if enabled.
-- [ ] Buyer course dashboard.
+- [x] Enrollment model.
+- [x] Enrollment creation.
+- [x] Enrollment authorization.
+- [x] Lesson access authorization.
+- [x] Video access.
+- [x] Text lesson access.
+- [x] Resource access.
+- [x] Lesson progress.
+- [x] Course progress.
+- [x] Resume learning.
+- [x] Lesson completion.
+- [x] Course expiry rules if enabled.
+- [x] Buyer course dashboard.
 
 ## Acceptance Criteria
 
-- [ ] Buyer hanya dapat mengakses kelas yang dimiliki.
-- [ ] Enrollment terhubung dengan pembelian yang valid.
-- [ ] Lesson progress tersimpan.
-- [ ] Course progress dapat dihitung.
-- [ ] Buyer dapat melanjutkan lesson.
-- [ ] Private file tidak dapat diakses tanpa authorization.
+- [x] Buyer hanya dapat mengakses kelas yang dimiliki.
+- [x] Enrollment terhubung dengan pembelian yang valid.
+- [x] Lesson progress tersimpan.
+- [x] Course progress dapat dihitung.
+- [x] Buyer dapat melanjutkan lesson.
+- [x] Private file tidak dapat diakses tanpa authorization.
 
 ---
 
 # 16. PHASE 12 — BACKEND / QUIZ SYSTEM
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Quiz model.
-- [ ] Quiz CRUD.
-- [ ] Quiz categories.
-- [ ] Question model.
-- [ ] Question options.
-- [ ] Single-choice question.
-- [ ] True/false question.
-- [ ] Question explanation.
-- [ ] Question ordering.
-- [ ] Quiz settings.
-- [ ] Quiz attempts.
-- [ ] Quiz answers.
-- [ ] Server-side scoring.
-- [ ] Quiz result.
-- [ ] Attempt limits.
-- [ ] Timer rules.
-- [ ] Course quiz authorization.
-- [ ] Free quiz.
-- [ ] Public quiz access.
-- [ ] Quiz moderation.
-- [ ] Quiz result history.
+- [x] Quiz model.
+- [x] Quiz CRUD.
+- [x] Quiz categories.
+- [x] Question model.
+- [x] Question options.
+- [x] Single-choice question.
+- [x] True/false question.
+- [x] Question explanation.
+- [x] Question ordering.
+- [x] Quiz settings.
+- [x] Quiz attempts.
+- [x] Quiz answers.
+- [x] Server-side scoring.
+- [x] Quiz result.
+- [x] Attempt limits.
+- [x] Timer rules.
+- [x] Course quiz authorization.
+- [x] Free quiz.
+- [x] Public quiz access.
+- [x] Quiz moderation.
+- [x] Quiz result history.
 
 ## Acceptance Criteria
 
-- [ ] Free quiz dapat diakses publik.
-- [ ] Course quiz memiliki access control.
-- [ ] Score dihitung server-side.
-- [ ] Jawaban benar tidak bocor sebelum submission.
-- [ ] Attempt tersimpan.
-- [ ] Quiz history tersedia untuk logged-in buyer.
-- [ ] Guest quiz dapat digunakan tanpa login sesuai kebijakan.
+- [x] Free quiz dapat diakses publik.
+- [x] Course quiz memiliki access control.
+- [x] Score dihitung server-side.
+- [x] Jawaban benar tidak bocor sebelum submission.
+- [x] Attempt tersimpan.
+- [x] Quiz history tersedia untuk logged-in buyer.
+- [x] Guest quiz dapat digunakan tanpa login sesuai kebijakan.
 
 ---
 
 # 17. PHASE 13 — BACKEND / DIGITAL PRODUCTS
 
-Status: NOT_STARTED
+Status: COMPLETED
 
 ## Tasks
 
-- [ ] Product model.
-- [ ] Product CRUD.
-- [ ] Product moderation.
-- [ ] Product pricing.
-- [ ] Product files.
-- [ ] Product preview.
-- [ ] Bundle file management.
-- [ ] Private storage.
-- [ ] File authorization.
-- [ ] Download entitlement.
-- [ ] Download history if required.
-- [ ] Download restrictions if configured.
+- [x] Product model.
+- [x] Product CRUD.
+- [x] Product moderation.
+- [x] Product pricing.
+- [x] Product files.
+- [x] Product preview.
+- [x] Bundle file management.
+- [x] Private storage.
+- [x] File authorization.
+- [x] Download entitlement.
+- [x] Download history if required.
+- [x] Download restrictions if configured.
 
 ## Acceptance Criteria
 
-- [ ] Produk dapat dibuat.
-- [ ] Produk dapat dimoderasi.
-- [ ] Produk dapat dipublikasikan.
-- [ ] File private.
-- [ ] Buyer hanya dapat download produk yang dimiliki.
-- [ ] Bundle dapat memiliki beberapa file.
-- [ ] File preview dapat diakses sesuai aturan.
+- [x] Produk dapat dibuat.
+- [x] Produk dapat dimoderasi.
+- [x] Produk dapat dipublikasikan.
+- [x] File private.
+- [x] Buyer hanya dapat download produk yang dimiliki.
+- [x] Bundle dapat memiliki beberapa file.
+- [x] File preview dapat diakses sesuai aturan.
 
 ---
 
@@ -1469,15 +1469,15 @@ BACKEND
 
 ## Current Phase
 
-PHASE 10 — BACKEND / COURSE MANAGEMENT (COMPLETED)
+PHASE 13 — BACKEND / DIGITAL PRODUCTS (COMPLETED)
 
 ## Current Task
 
-Phase 10 Backend Course Management selesai & terverifikasi (39 tests passed, 306 assertions)
+Phase 13 Backend Digital Products selesai & terverifikasi (49 tests passed, 374 assertions)
 
 ## Next Tasks
 
-1. Lanjut ke **PHASE 11 — BACKEND / LEARNING SYSTEM** (Enrollment, LessonProgress, Learning access authorization, Video/Text/Resource access, Resume learning, Course progress calculation).
+1. Lanjut ke **PHASE 14 — BACKEND / COMMERCE** (Cart, Checkout, Order & OrderItem price snapshots, Payment & Payment Gateway Adapter, Webhook signature verification & idempotency, auto-enrollment & download entitlement setelah payment confirmed, Refund).
 2. Catatan: Untuk mengaktifkan Google OAuth di environment lokal/produksi, isi `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, dan `GOOGLE_REDIRECT_URI` di `.env`.
 
 ## Blockers

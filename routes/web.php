@@ -3,6 +3,8 @@
 use App\Http\Controllers\Account\ProfileController;
 use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\CourseModerationController as AdminCourseModerationController;
+use App\Http\Controllers\Admin\ProductModerationController as AdminProductModerationController;
+use App\Http\Controllers\Admin\QuizModerationController as AdminQuizModerationController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\EmailVerificationController;
@@ -10,12 +12,17 @@ use App\Http\Controllers\Auth\GoogleOAuthController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Buyer\LearningController as BuyerLearningController;
+use App\Http\Controllers\Buyer\ProductDownloadController as BuyerProductDownloadController;
 use App\Http\Controllers\BuyerDashboardController;
 use App\Http\Controllers\CartCheckoutController;
 use App\Http\Controllers\Mentor\CourseController as MentorCourseController;
 use App\Http\Controllers\Mentor\CourseCurriculumController as MentorCourseCurriculumController;
+use App\Http\Controllers\Mentor\ProductController as MentorProductController;
+use App\Http\Controllers\Mentor\QuizController as MentorQuizController;
 use App\Http\Controllers\MentorDashboardController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\QuizExecutionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -169,6 +176,15 @@ Route::middleware(['auth', 'active', 'role:admin'])->prefix('admin')->name('admi
     Route::post('/kelas/{course}/reject', [AdminCourseModerationController::class, 'reject'])->name('courses.reject');
     Route::post('/kelas/{course}/unpublish', [AdminCourseModerationController::class, 'unpublish'])->name('courses.unpublish');
     Route::post('/kelas/{course}/archive', [AdminCourseModerationController::class, 'archive'])->name('courses.archive');
+
+    Route::post('/kuis/{quiz}/publish', [AdminQuizModerationController::class, 'publish'])->name('quizzes.publish');
+    Route::post('/kuis/{quiz}/unpublish', [AdminQuizModerationController::class, 'unpublish'])->name('quizzes.unpublish');
+    Route::post('/kuis/{quiz}/reject', [AdminQuizModerationController::class, 'reject'])->name('quizzes.reject');
+
+    Route::post('/produk/{product}/approve', [AdminProductModerationController::class, 'approve'])->name('products.approve');
+    Route::post('/produk/{product}/reject', [AdminProductModerationController::class, 'reject'])->name('products.reject');
+    Route::post('/produk/{product}/unpublish', [AdminProductModerationController::class, 'unpublish'])->name('products.unpublish');
+    Route::post('/produk/{product}/archive', [AdminProductModerationController::class, 'archive'])->name('products.archive');
 });
 
 Route::middleware(['auth', 'active', 'role:mentor,admin'])->prefix('mentor-dashboard/manage')->name('mentor.manage.')->group(function (): void {
@@ -185,4 +201,35 @@ Route::middleware(['auth', 'active', 'role:mentor,admin'])->prefix('mentor-dashb
     Route::put('/kelas/{course}/lessons/{lesson}', [MentorCourseCurriculumController::class, 'updateLesson'])->name('lessons.update');
     Route::delete('/kelas/{course}/lessons/{lesson}', [MentorCourseCurriculumController::class, 'destroyLesson'])->name('lessons.destroy');
     Route::post('/kelas/{course}/sections/{section}/lessons/reorder', [MentorCourseCurriculumController::class, 'reorderLessons'])->name('lessons.reorder');
+
+    Route::post('/kuis', [MentorQuizController::class, 'store'])->name('quizzes.store');
+    Route::put('/kuis/{quiz}', [MentorQuizController::class, 'update'])->name('quizzes.update');
+    Route::delete('/kuis/{quiz}', [MentorQuizController::class, 'destroy'])->name('quizzes.destroy');
+    Route::post('/kuis/{quiz}/pertanyaan', [MentorQuizController::class, 'storeQuestion'])->name('quizzes.questions.store');
+    Route::delete('/kuis/{quiz}/pertanyaan/{question}', [MentorQuizController::class, 'destroyQuestion'])->name('quizzes.questions.destroy');
+
+    Route::post('/produk', [MentorProductController::class, 'store'])->name('products.store');
+    Route::put('/produk/{product}', [MentorProductController::class, 'update'])->name('products.update');
+    Route::delete('/produk/{product}', [MentorProductController::class, 'destroy'])->name('products.destroy');
+    Route::post('/produk/{product}/submit-review', [MentorProductController::class, 'submitForReview'])->name('products.submit');
+    Route::post('/produk/{product}/files', [MentorProductController::class, 'storeFile'])->name('products.files.store');
+    Route::delete('/produk/{product}/files/{file}', [MentorProductController::class, 'destroyFile'])->name('products.files.destroy');
+});
+
+Route::get('/produk-file/{product}/{file}/download', [BuyerProductDownloadController::class, 'download'])
+    ->name('products.files.download');
+
+Route::prefix('kuis-runner')->name('quiz-runner.')->group(function (): void {
+    Route::get('/{quiz}', [QuizExecutionController::class, 'show'])->name('show');
+    Route::post('/{quiz}/start', [QuizExecutionController::class, 'start'])->name('start');
+    Route::post('/{quiz}/attempts/{attempt}/submit', [QuizExecutionController::class, 'submit'])->name('submit');
+});
+
+Route::prefix('belajar-kelas')->name('learning.')->group(function (): void {
+    Route::get('/{course}/materi/{lesson}', [BuyerLearningController::class, 'showLesson'])->name('lessons.show');
+    Route::get('/{course}/materi/{lesson}/resource/{resource}/download', [BuyerLearningController::class, 'downloadResource'])->name('resources.download');
+
+    Route::post('/{course}/materi/{lesson}/complete', [BuyerLearningController::class, 'completeLesson'])
+        ->middleware(['auth', 'active'])
+        ->name('lessons.complete');
 });
